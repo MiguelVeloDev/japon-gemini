@@ -1,4 +1,4 @@
-const CACHE = 'japon-2027-pwa-v2'
+const CACHE = 'japon-2027-pwa-v3'
 const PRECACHE = [
   './',
   './index.html',

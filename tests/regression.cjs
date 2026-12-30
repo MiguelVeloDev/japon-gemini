@@ -34,10 +34,12 @@ const makeEl = () => {
     close() { this.open = false }
   }
 }
+const metaTheme = { content: '#0b0c0f', setAttribute(k, v) { this[k] = v } }
 const document = {
+  documentElement: { dataset: {}, style: {} },
   activeElement: null,
   querySelectorAll: () => [],
-  querySelector: noop,
+  querySelector: sel => (sel === 'meta[name="theme-color"]' ? metaTheme : null),
   getElementById: id => (els[id] ??= makeEl()),
   addEventListener: (k, fn) => { ev[k] = fn }
 }
@@ -485,7 +487,28 @@ eval(
   swapCityDays(0, 0, 1)
   assert.equal(cityMapTarget, null, 'swapCityDays must reset stale cityMapTarget')
 
-  console.log('PASS full regression suite (Collapsible Itinerary + Today Auto-Expand, Arrows, Taxi & Modifiable Transport, Category Sitios, Smart Autocomplete, Optimizer, 1-Click Swap, Bulk Maps Importer, Bookings Tracker, Budget + Splitwise, Executive Print, PWA, Skyscanner, Server Parity)')
+  // 17. Light/Dark Theme Switching, Persistence, Map SVG & Skyscanner Widget Adaptation
+  assert.equal(theme, 'dark', 'default theme must start as dark')
+  assert($('actions').innerHTML.includes('Cambiar a modo claro'), 'header must show light mode toggle button')
+  assert(html.includes('id="themeInit"'), 'head must include pre-paint themeInit script')
+  toggleTheme()
+  assert.equal(theme, 'light', 'toggleTheme must switch to light mode')
+  assert.equal(document.documentElement.dataset.theme, 'light', 'html data-theme must update to light')
+  assert.equal(localStorage.getItem('jp.theme.1'), 'light', 'light theme preference must persist in localStorage')
+  assert.equal(metaTheme.content, '#f5f7fa', 'theme-color meta must adapt to light mode')
+  assert($('actions').innerHTML.includes('Cambiar a modo oscuro'), 'header button must switch to dark mode label')
+  assert(mapView().includes('fill="#ffffff"'), 'SVG route map must adapt land fill to light mode')
+  const lightFlightsHtml = collection('air')
+  assert(lightFlightsHtml.includes('data-colour="#ffffff"'), 'Skyscanner widget must adapt background to light mode')
+  assert(lightFlightsHtml.includes('data-powered-by-logo-colour="dark"'), 'Skyscanner widget logo must adapt to dark on light')
+  await boot()
+  assert.equal(theme, 'light', 'light theme must persist across reload/boot')
+  toggleTheme()
+  assert.equal(theme, 'dark', 'toggling back must restore dark mode')
+  assert.equal(metaTheme.content, '#0b0c0f', 'theme-color meta must restore dark color')
+  assert(collection('air').includes('data-colour="#12141a"'), 'Skyscanner widget must restore dark background')
+
+  console.log('PASS full regression suite (Light/Dark Theme, Collapsible Itinerary + Today Auto-Expand, Arrows, Taxi & Modifiable Transport, Category Sitios, Smart Autocomplete, Optimizer, 1-Click Swap, Bulk Maps Importer, Bookings Tracker, Budget + Splitwise, Executive Print, PWA, Skyscanner, Server Parity)')
 })().catch(e => { console.error(e); process.exit(1) })
 `
 )
