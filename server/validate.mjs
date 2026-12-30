@@ -4,6 +4,16 @@ function valid({ s, board }) {
   const optStr = v => v === undefined || str(v)
   const obj = v => v && typeof v === 'object' && !Array.isArray(v)
   const notes = v => obj(v) && Object.values(v).every(str)
+  const planCard = c => obj(c) &&
+    [c.id, c.title].every(str) &&
+    [c.time, c.address, c.url, c.note, c.siteId].every(optStr) &&
+    n(c.cat, 11)
+  const planMap = v => v === undefined || (obj(v) && Object.values(v).every(arr => Array.isArray(arr) && arr.length <= 40 && arr.every(planCard)))
+  const flightOpt = o => obj(o) &&
+    [o.id, o.airline].every(str) &&
+    [o.number, o.time, o.back, o.stops, o.baggage, o.source, o.url].every(optStr) &&
+    n(o.scope, 1) && ['EUR', 'JPY'].includes(o.currency) &&
+    (o.amount === '' || (Number.isFinite(o.amount) && o.amount >= 0 && o.amount <= 99999999))
   const service = x => obj(x) &&
     [x.name, x.place, x.url, x.note, x.number, x.back, x.time, x.until, x.stamp].every(str) &&
     optStr(x.baggage) && optStr(x.stops) &&
@@ -12,6 +22,7 @@ function valid({ s, board }) {
     (x.amount === '' || (Number.isFinite(x.amount) && x.amount >= 0 && x.amount <= 99999999))
   return obj(s) &&
     (!s.services || (obj(s.services) && Object.values(s.services).every(service))) &&
+    (!s.flightOptions || (Array.isArray(s.flightOptions) && s.flightOptions.length <= 15 && s.flightOptions.every(flightOpt))) &&
     (!s.yen || n(s.yen, 1000, 1)) &&
     obj(board) &&
     /^20\d\d-\d\d-\d\d$/.test(s.start) &&
@@ -25,6 +36,7 @@ function valid({ s, board }) {
     Array.isArray(s.stops) && s.stops.length && s.stops.length <= 24 &&
     s.stops.every(x =>
       (!x.booking || service(x.booking)) &&
+      planMap(x.plan) &&
       n(x.id, 17) && n(x.n, 90, 1) && n(x.type, 2) &&
       Array.isArray(x.rates) && x.rates.length === 3 && x.rates.every(r => n(r)) &&
       str(x.stay) && str(x.stamp) && n(x.fees) && notes(x.notes)

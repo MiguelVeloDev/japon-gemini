@@ -1564,6 +1564,347 @@ footer#foot {
   display: none;
 }
 
+/* City sub-tabs */
+.subtabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+.subtabs button {
+  flex: 1 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.subtabs button:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.subtabs button.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Day Planner Kanban Board */
+.dayBoard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.dayCol {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.dayCol.dropOver {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.dayColHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dayColTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dayColSub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.planCardList {
+  display: grid;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.planCard {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  cursor: grab;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.planCard:hover {
+  border-color: var(--border-strong);
+}
+
+.planCard.isDragging {
+  opacity: 0.45;
+}
+
+.planCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.planTime {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.planCardTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.planCardAddr {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.planCardActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.planCardBtns {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.miniBtn {
+  padding: 4px 7px;
+  min-height: 30px;
+  min-width: 30px;
+  font-size: 12px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+}
+
+.miniBtn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.miniBtn.neg:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.dayNoteBox {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.dayNoteBox textarea {
+  margin-top: 4px;
+  min-height: 54px;
+  font-size: 13px;
+  padding: 7px 9px;
+}
+
+.unassignedStrip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.sitePoolGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.poolChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 13px;
+  max-width: 100%;
+}
+
+.poolChip select {
+  width: auto;
+  min-height: 30px;
+  margin: 0;
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* Interactive map controls */
+.mapControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.mapControls button {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.mapControls button.sel {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: rgba(124, 192, 255, 0.45);
+}
+
+/* Flights & Transport enhanced integration */
+.flightHub {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.providerRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skyBtn {
+  background: #0770e3;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.skyBtn:hover {
+  background: #147ef2;
+  color: #ffffff;
+}
+
+.offerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.offerCard {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legGuide {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--muted);
+  display: grid;
+  gap: 3px;
+}
+
+.legGuide b {
+  color: var(--text);
+}
+
+.mapEmbedBox iframe {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 8px;
+  background: #101218;
+}
+
+.sitePickerList {
+  display: grid;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.sitePickRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+@media (max-width: 720px) {
+  .offerGrid, .dayBoard {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive breakpoints */
 @media (max-width: 960px) {
   .topbar {
@@ -1785,7 +2126,7 @@ const icons = {
   close: 'M5 5l14 14M5 19 19 5',
   check: 'M5 13l4 4L19 7',
   warn: 'M12 9v4m0 4h.01M10.3 3.8 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.8a2 2 0 0 0-3.4 0Z',
-  bed: 'M3 7v11m0-4h18m0 4v-6a3 3 0 0 0-3-3H8a2 2 0 0 0-2 2v3'
+  pin: 'M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'
 }
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n === 'drag' ? 3.2 : 1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[n]}"/></svg>`
 const link = (url, t, cl = '') => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cl}">${t} ↗</a>`
@@ -1795,7 +2136,7 @@ const opts = (arr, v) => arr.map((t, i) => `<option value="${i}" ${i == v ? 'sel
 const uid = () => Date.now() + '-' + Math.random().toString(36).slice(2, 9)
 const stop = (id, n = 2) => {
   const h = places[id][3]
-  return { id, n, token: 'stop-' + uid(), rates: [h, Math.round(h * 1.35), Math.round(h * 2.15)], type: 0, notes: {}, stay: '', stamp: '', fees: 0 }
+  return { id, n, token: 'stop-' + uid(), rates: [h, Math.round(h * 1.35), Math.round(h * 2.15)], type: 0, notes: {}, plan: {}, stay: '', stamp: '', fees: 0 }
 }
 const fresh = () => ({
   start: '2027-05-10',
@@ -1811,6 +2152,7 @@ const fresh = () => ({
   leave: 0,
   fares: {},
   services: {},
+  flightOptions: [],
   stops: [6, 1, 2, 1, 5, 1, 1, 4].map((n, i) => stop(i, n)),
   returnNote: '',
   outNote: ''
@@ -1824,6 +2166,7 @@ const seed = JSON.parse($('seed')?.textContent || 'null')
 const airports = ['Automático', 'Tokio · TYO', 'Osaka · KIX', 'Nagoya · NGO', 'Hiroshima · HIJ']
 const codes = ['', 'TYO', 'KIX', 'NGO', 'HIJ']
 const airportCity = { TYO: 'Tokio', KIX: 'Osaka', NGO: 'Nagoya', HIJ: 'Hiroshima' }
+const airportEn = { TYO: 'Narita Airport, Tokyo, Japan', KIX: 'Kansai International Airport, Osaka, Japan', NGO: 'Chubu Centrair International Airport, Nagoya, Japan', HIJ: 'Hiroshima Airport, Japan' }
 const colors = ['#7cc0ff', '#f5b953', '#b39dfa', '#5cd6a0', '#e8c468', '#ec8ec2', '#9cd18c', '#9aa6ba']
 const names = ['Vuelos', 'Alojamiento', 'Traslados', 'Transporte local', 'Comidas', 'Visitas', 'Seguro y otros', 'Imprevistos']
 const suggest = id => [0, 1, 8, 10, 13, 14].includes(id) ? 1 : [5, 6].includes(id) ? 4 : [2, 12, 17].includes(id) ? 3 : 2
@@ -1837,6 +2180,34 @@ const modePics = ['🚆', '🚄', '🚌', '⛴️', '✈️', '🚗', '🚶', '�
 const stayTypes = ['Hotel', 'Apartamento', 'Ryokan', 'Hostal', 'Casa', 'Otro']
 const scopeNames = ['por persona (estancia)', 'grupo completo', 'por noche (grupo)', 'por habitación y noche', 'por persona y noche']
 
+// Real typical Japan route reference guide (non-binding guidance)
+const routeGuides = {
+  '0-1': { line: 'Bus directo Shinjuku ↔ Kawaguchiko (o tren Fuji Excursion)', dur: '~1 h 55 min', fare: '~2.200 – 4.100 ¥ / pers.', mode: 2 },
+  '1-2': { line: 'Bus vía Matsumoto + Nohi Bus hacia Takayama', dur: '~4 h 30 min', fare: '~6.500 ¥ / pers.', mode: 9 },
+  '2-3': { line: 'Nohi / Hokutetsu Bus (parada opcional en Shirakawa-go)', dur: '~2 h 15 min', fare: '~4.000 ¥ / pers.', mode: 2 },
+  '3-4': { line: 'Hokuriku Shinkansen (hasta Tsuruga) + Thunderbird', dur: '~2 h 10 min', fare: '~7.800 ¥ / pers.', mode: 9, shinkansen: true },
+  '4-5': { line: 'Tokaido / Sanyo Shinkansen (Nozomi / Hikari)', dur: '~1 h 40 min', fare: '~11.500 ¥ / pers.', mode: 1, shinkansen: true },
+  '5-6': { line: 'JR Sanyo Line hasta Miyajimaguchi + Ferry JR a Miyajima', dur: '~45 min', fare: '~620 ¥ / pers.', mode: 3 },
+  '6-7': { line: 'Ferry + JR a Hiroshima + Sanyo Shinkansen a Shin-Osaka', dur: '~2 h 15 min', fare: '~11.000 ¥ / pers.', mode: 9, shinkansen: true },
+  '0-4': { line: 'Tokaido Shinkansen (Nozomi / Hikari)', dur: '~2 h 15 min', fare: '~14.170 ¥ / pers.', mode: 1, shinkansen: true },
+  '0-7': { line: 'Tokaido Shinkansen (Nozomi / Hikari)', dur: '~2 h 30 min', fare: '~14.720 ¥ / pers.', mode: 1, shinkansen: true },
+  '4-7': { line: 'JR Special Rapid / Hankyu / Keihan', dur: '~30 – 45 min', fare: '~580 ¥ / pers.', mode: 0 },
+  '4-9': { line: 'JR Nara Line o Kintetsu Express', dur: '~45 min', fare: '~720 ¥ / pers.', mode: 0 },
+  '0-10': { line: 'Odakyu Romancecar o Shinkansen hasta Odawara', dur: '~1 h 25 min', fare: '~2.500 ¥ / pers.', mode: 0 },
+  '0-13': { line: 'Tobu Spacia X / JR Nikko', dur: '~1 h 50 min', fare: '~3.000 ¥ / pers.', mode: 0 },
+  '0-14': { line: 'JR Yokosuka Line / Shonan-Shinjuku', dur: '~1 h', fare: '~950 ¥ / pers.', mode: 0 },
+  '7-11': { line: 'JR Special Rapid / Hanshin', dur: '~25 min', fare: '~420 ¥ / pers.', mode: 0 },
+  '7-15': { line: 'JR Special Rapid o Sanyo Shinkansen', dur: '~30 – 65 min', fare: '~1.520 – 3.900 ¥ / pers.', mode: 0, shinkansen: true },
+  '5-7': { line: 'Sanyo Shinkansen (Nozomi / Sakura)', dur: '~1 h 25 min', fare: '~10.600 ¥ / pers.', mode: 1, shinkansen: true }
+}
+
+const airportGuides = {
+  TYO: { line: 'Narita Express (N’EX) / Keisei Skyliner / Haneda Monorail', dur: '~35 – 60 min', fare: '~600 – 3.250 ¥ / pers.', mode: 0 },
+  KIX: { line: 'JR Haruka Express o Nankai Rapi:t', dur: '~40 – 50 min', fare: '~1.450 – 2.200 ¥ / pers.', mode: 0 },
+  NGO: { line: 'Meitetsu μSKY Limited Express', dur: '~28 min', fare: '~1.430 ¥ / pers.', mode: 0 },
+  HIJ: { line: 'Airport Limousine Bus hasta Hiroshima Station', dur: '~50 min', fare: '~1.450 ¥ / pers.', mode: 2 }
+}
+
 let s = seed || fresh()
 let group = model()
 let trial = []
@@ -1844,6 +2215,8 @@ let board = JSON.parse($('boardSeed')?.textContent || 'null') || { users: [], it
 let undo = []
 let tab = 0
 let sel = 0
+let cityTab = 0 // 0 = Resumen y hotel, 1 = Tablón de días, 2 = Sitios
+let cityMapTarget = null // null = auto (hotel or city), 'city' = city center, { label, query, url }
 let focusN = 1
 let calAction = 0
 let offset = 0
@@ -1854,7 +2227,7 @@ let me = ''
 let T = [], N = 0, end = '', arr = 'TYO', dep = 'KIX'
 let cost = [], total = 0, base = 0, hotel = 0, known = 0, fx = 160
 let book = [], missing = []
-let drag = null, timer = null, noteTimer = null, saveTimer = null
+let drag = null, cardDrag = null, timer = null, saveTimer = null
 let noteTyping = false, editing = null, requestNo = 0
 let storeOK = true, saveState = 'saved', saveError = '', writing = false, connected = false
 let lastSynced = null, pendingRemote = null, pendingImport = null, lastFocus = null
@@ -1883,12 +2256,23 @@ function allowed(u) {
     /^(?:(?:www\.)?(?:booking\.com|airbnb\.(?:es|com)|google\.(?:com|es|co\.jp)|skyscanner\.(?:es|com)|kayak\.(?:es|com)|iberia\.com|jal\.co\.jp|ana\.co\.jp|agoda\.com|hotels\.com|expedia\.es|jrpass\.com|jreast\.co\.jp|westjr\.co\.jp|jr-central\.co\.jp|smart-ex\.jp|navitime\.co\.jp|klook\.com)|maps\.app\.goo\.gl|maps\.google\.com|goo\.gl|japantravel\.navitime\.com|global\.jr-central\.co\.jp|e5489\.jr-odekake\.net)$/.test(u.hostname)
 }
 
+/* Validation (kept in parity with server/validate.mjs) */
 function valid({ s, board }) {
   const n = (v, max = 99999, min = 0) => Number.isInteger(v) && v >= min && v <= max
   const str = v => typeof v === 'string' && v.length <= 5000
   const optStr = v => v === undefined || str(v)
   const obj = v => v && typeof v === 'object' && !Array.isArray(v)
   const notes = v => obj(v) && Object.values(v).every(str)
+  const planCard = c => obj(c) &&
+    [c.id, c.title].every(str) &&
+    [c.time, c.address, c.url, c.note, c.siteId].every(optStr) &&
+    n(c.cat, 11)
+  const planMap = v => v === undefined || (obj(v) && Object.values(v).every(arr => Array.isArray(arr) && arr.length <= 40 && arr.every(planCard)))
+  const flightOpt = o => obj(o) &&
+    [o.id, o.airline].every(str) &&
+    [o.number, o.time, o.back, o.stops, o.baggage, o.source, o.url].every(optStr) &&
+    n(o.scope, 1) && ['EUR', 'JPY'].includes(o.currency) &&
+    (o.amount === '' || (Number.isFinite(o.amount) && o.amount >= 0 && o.amount <= 99999999))
   const service = x => obj(x) &&
     [x.name, x.place, x.url, x.note, x.number, x.back, x.time, x.until, x.stamp].every(str) &&
     optStr(x.baggage) && optStr(x.stops) &&
@@ -1897,6 +2281,7 @@ function valid({ s, board }) {
     (x.amount === '' || (Number.isFinite(x.amount) && x.amount >= 0 && x.amount <= 99999999))
   return obj(s) &&
     (!s.services || (obj(s.services) && Object.values(s.services).every(service))) &&
+    (!s.flightOptions || (Array.isArray(s.flightOptions) && s.flightOptions.length <= 15 && s.flightOptions.every(flightOpt))) &&
     (!s.yen || n(s.yen, 1000, 1)) &&
     obj(board) &&
     /^20\d\d-\d\d-\d\d$/.test(s.start) &&
@@ -1910,6 +2295,7 @@ function valid({ s, board }) {
     Array.isArray(s.stops) && s.stops.length && s.stops.length <= 24 &&
     s.stops.every(x =>
       (!x.booking || service(x.booking)) &&
+      planMap(x.plan) &&
       n(x.id, 17) && n(x.n, 90, 1) && n(x.type, 2) &&
       Array.isArray(x.rates) && x.rates.length === 3 && x.rates.every(r => n(r)) &&
       str(x.stay) && str(x.stamp) && n(x.fees) && notes(x.notes)
@@ -1946,9 +2332,11 @@ function validGroup(g) {
 function migratePlan(p) {
   const used = new Set()
   p.services = p.services || {}
+  if (!Array.isArray(p.flightOptions)) p.flightOptions = []
   const old = p.stops.map((x, i) => x.token || 'p' + x.id + '_' + p.stops.slice(0, i).filter(y => y.id === x.id).length)
   p.stops.forEach((x, i) => {
     if (!x.token || used.has(x.token)) x.token = 'stop-' + uid()
+    if (!x.plan || typeof x.plan !== 'object') x.plan = {}
     used.add(x.token)
   })
   for (const [key, value] of Object.entries(p.services)) {
@@ -1958,6 +2346,69 @@ function migratePlan(p) {
   }
 }
 
+/* Google Maps Automatic Location Engine */
+function extractCoords(raw) {
+  if (!raw || typeof raw !== 'string') return ''
+  const m1 = raw.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+  if (m1) return m1[1] + ',' + m1[2]
+  const m2 = raw.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
+  if (m2) return m2[1] + ',' + m2[2]
+  const m3 = raw.match(/[?&](?:q|ll|query)=(-?\d+\.\d+),(-?\d+\.\d+)/)
+  if (m3) return m3[1] + ',' + m3[2]
+  return ''
+}
+
+function hasHotelLocation(t) {
+  const r = t.booking?.r || {}
+  return Boolean(r.name || t.x.stay || r.place || extractCoords(r.url || t.x.url))
+}
+
+function hotelPlaceQuery(t) {
+  const r = t.booking?.r || {}
+  const coords = extractCoords(r.url || t.x.url)
+  if (coords) return coords
+  const name = r.name || (t.x.stay && !safeURL(t.x.stay) ? t.x.stay : '')
+  const parts = [name, r.place, t.p[5], 'Japan'].filter(Boolean)
+  return parts.join(', ')
+}
+
+function sitePlaceQuery(v, cityId) {
+  const coords = extractCoords(v.url)
+  if (coords) return coords
+  const cityEn = places[cityId]?.[5] || ''
+  return [v.title, v.address, cityEn, 'Japan'].filter(Boolean).join(', ')
+}
+
+const searchMap = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q)
+const mapsEmbedUrl = (q, z = 14) => 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&hl=es&z=' + z + '&output=embed'
+const mapsDirUrl = (orig, dst, mode = 'transit') =>
+  'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(orig) + '&destination=' + encodeURIComponent(dst) + '&travelmode=' + mode
+const mapsDirEmbedUrl = (orig, dst, m = 0) => {
+  const dirflg = [5, 8].includes(m) ? 'd' : m === 6 ? 'w' : 'r'
+  return 'https://maps.google.com/maps?saddr=' + encodeURIComponent(orig) + '&daddr=' + encodeURIComponent(dst) + '&dirflg=' + dirflg + '&hl=es&output=embed'
+}
+const dest = t => encodeURIComponent(hotelPlaceQuery(t))
+const local = t => searchMap(hotelPlaceQuery(t))
+const way = (a, b) => mapsDirUrl(hotelPlaceQuery(a), hotelPlaceQuery(b), 'transit')
+
+function dayRouteMapsUrl(t, dayIdx) {
+  const cards = (t.x.plan?.[String(dayIdx)] || []).filter(c => c.title)
+  if (!cards.length) return local(t)
+  const points = []
+  if (hasHotelLocation(t)) points.push(hotelPlaceQuery(t))
+  for (const c of cards) points.push(sitePlaceQuery(c, t.x.id))
+  if (points.length === 1) return searchMap(points[0])
+  return 'https://www.google.com/maps/dir/' + points.map(p => encodeURIComponent(p)).join('/') + '/?travelmode=transit'
+}
+
+function focusCityMap(label, query, url = '') {
+  cityMapTarget = { label, query, url }
+  cityTab = 0
+  draw()
+  $('cityMapCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+
+/* Pricing & Calculations */
 function unitPrice(r) {
   return r && r.amount !== '' && r.amount != null ? Number(r.amount) / (r.currency === 'JPY' ? fx : 1) : null
 }
@@ -2012,16 +2463,39 @@ function compute() {
     t.warn = b.warn
   }
   const both = s.singleTicket !== false
-  record('air', 'out' + arr + (both ? dep : ''), 'Madrid (' + 'MAD' + ') → ' + (airportCity[arr] || arr) + ' (' + arr + ')' + (both ? ' · ida y vuelta' : ''), s.start, 1, 4, both ? end : '')
+  record('air', 'out' + arr + (both ? dep : ''), 'Madrid (MAD) → ' + (airportCity[arr] || arr) + ' (' + arr + ')' + (both ? ' · ida y vuelta' : ''), s.start, 1, 4, both ? end : '')
   if (!both) record('air', 'back' + dep, (airportCity[dep] || dep) + ' (' + dep + ') → Madrid (MAD)', end, 1, 4)
-  record('leg', 'in' + arr + id(T[0]), (airportCity[arr] || arr) + ' (' + arr + ') → ' + T[0].name, T[0].start, 1, 0)
+
+  const inGuide = airportGuides[arr]
+  const firstLeg = record('leg', 'in' + arr + id(T[0]), (airportCity[arr] || arr) + ' (' + arr + ') → ' + T[0].name, T[0].start, 1, inGuide?.mode ?? 0)
+  firstLeg.guide = inGuide
+  firstLeg.fromQuery = airportEn[arr] || (arr + ' Airport, Japan')
+  firstLeg.toQuery = hotelPlaceQuery(T[0])
+  firstLeg.fromEn = (airportCity[arr] || arr) + ' Airport'
+  firstLeg.toEn = T[0].p[5]
+
   for (let j = 1; j < T.length; j++) {
     const a = T[j - 1], b = T[j]
     const pair = [a.x.id, b.x.id].sort((x, y) => x - y).join('-')
-    const m = ({ '0-1': 2, '1-2': 9, '2-3': 2, '3-4': 9, '4-5': 1, '5-6': 3, '6-7': 9 })[pair] ?? 0
-    a.next = record('leg', id(a) + '-' + id(b), a.name + ' → ' + b.name, b.start, 1, m)
+    const g = routeGuides[pair] || null
+    const m = g?.mode ?? 0
+    const leg = record('leg', id(a) + '-' + id(b), a.name + ' → ' + b.name, b.start, 1, m)
+    leg.guide = g
+    leg.fromQuery = hotelPlaceQuery(a)
+    leg.toQuery = hotelPlaceQuery(b)
+    leg.fromEn = a.p[5]
+    leg.toEn = b.p[5]
+    a.next = leg
   }
-  record('leg', id(T.at(-1)) + 'to' + dep, T.at(-1).name + ' → ' + (airportCity[dep] || dep) + ' (' + dep + ')', end, 1, 0)
+
+  const outGuide = airportGuides[dep]
+  const lastLeg = record('leg', id(T.at(-1)) + 'to' + dep, T.at(-1).name + ' → ' + (airportCity[dep] || dep) + ' (' + dep + ')', end, 1, outGuide?.mode ?? 0)
+  lastLeg.guide = outGuide
+  lastLeg.fromQuery = hotelPlaceQuery(T.at(-1))
+  lastLeg.toQuery = airportEn[dep] || (dep + ' Airport, Japan')
+  lastLeg.fromEn = T.at(-1).p[5]
+  lastLeg.toEn = (airportCity[dep] || dep) + ' Airport'
+
   const sum = k => book.filter(b => b.kind === k).reduce((a, b) => a + (b.amount || 0), 0)
   hotel = sum('hotel')
   known = hotel + sum('air') + sum('leg')
@@ -2055,26 +2529,28 @@ function calc() {
 
 const byKind = k => book.filter(b => b.kind === k)
 const pic = id => photos[id]?.[1] || photos[1][1]
-const dest = t => encodeURIComponent((t.x.stay && !safeURL(t.x.stay) ? t.x.stay + ', ' : '') + t.p[5] + ', Japan')
-const searchMap = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q)
-const local = t => 'https://www.google.com/maps/search/?api=1&query=' + dest(t)
-const way = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + dest(a) + '&destination=' + dest(b) + '&travelmode=transit'
 
-function hotelSearchLinks(t, hasBookingUrl = false) {
+/* Always preserve general Booking & Airbnb search links even when a specific hotel Booking URL is saved */
+function hotelSearchLinks(t) {
   const { x, p, start, finish, rooms } = t
   const par = { checkin: start, checkout: finish }
   const air = 'https://www.airbnb.es/s/' + encodeURIComponent(p[5].replaceAll(' ', '-')) + '--Japan/homes?' + new URLSearchParams({ ...par, adults: s.people, currency: 'EUR' })
   const bookUrl = 'https://www.booking.com/searchresults.es.html?' + new URLSearchParams({ ...par, ss: p[5] + ', Japan', group_adults: s.people, group_children: 0, no_rooms: x.booking?.scope === 3 ? x.booking.units : x.booking?.mode === 1 ? 1 : rooms[x.type], selected_currency: 'EUR' })
-  return link(air, 'Airbnb') + (hasBookingUrl ? '' : link(bookUrl, 'Booking'))
+  return link(bookUrl, 'Buscar en Booking') + link(air, 'Buscar en Airbnb')
 }
 
 function legURL(b) {
-  const list = byKind('leg')
-  const j = list.indexOf(b)
-  const from = j ? dest(T[j - 1]) : encodeURIComponent(arr === 'TYO' ? 'Narita Airport Japan' : arr + ' Airport Japan')
-  const to = j < T.length ? dest(T[j]) : encodeURIComponent(dep === 'TYO' ? 'Narita Airport Japan' : dep + ' Airport Japan')
-  if ((!j && arr === 'TYO') || (j === list.length - 1 && dep === 'TYO')) return searchMap('Tokyo airports Japan')
-  return 'https://www.google.com/maps/dir/?api=1&origin=' + from + '&destination=' + to + '&travelmode=' + ([5, 8].includes(b.m) ? 'driving' : b.m === 6 ? 'walking' : 'transit')
+  const travel = [5, 8].includes(b.m) ? 'driving' : b.m === 6 ? 'walking' : 'transit'
+  if (b.fromQuery && b.toQuery) return mapsDirUrl(b.fromQuery, b.toQuery, travel)
+  return searchMap('Japan transit')
+}
+
+function legRome2RioUrl(b) {
+  return 'https://www.rome2rio.com/es/map/' + encodeURIComponent(b.fromEn || 'Tokyo') + '/' + encodeURIComponent(b.toEn || 'Kyoto')
+}
+
+function legNavitimeUrl() {
+  return 'https://japantravel.navitime.com/en/area/jp/route/'
 }
 
 function jpBooking(u) {
@@ -2105,7 +2581,7 @@ function bookingDates(b) {
 
 /* Persistence, Auto-save, Undo & History */
 function remember(label = '') {
-  undo.push({ s: copy(s), trial: copy(trial), sel, opened, label })
+  undo.push({ s: copy(s), trial: copy(trial), sel, opened, cityTab, label })
   if (undo.length > 60) undo.shift()
 }
 
@@ -2125,6 +2601,7 @@ function back() {
   trial = prev.trial
   sel = prev.sel
   opened = prev.opened
+  if (prev.cityTab != null) cityTab = prev.cityTab
   persist()
   draw()
   say('Cambio deshecho')
@@ -2621,7 +3098,7 @@ function facts(raw, html = '', snippet = '', kind = 'hotel') {
   const slug = path.match(/\/hotel\/[^/]+\/([^/.]+)/)?.[1]
   const place = path.match(/\/maps\/place\/([^/]+)/)?.[1]
   f.name = clean(q('hotel_name', 'hotelName', 'name', 'operator', 'airline', 'carrier') || place || q('query', 'q') || slug?.replaceAll('-', ' ').replace(/\b\w/g, c => c.toUpperCase()))
-  f.place = clean(q('address', 'location', 'city') || path.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/)?.slice(1).join(', '))
+  f.place = clean(q('address', 'location', 'city') || extractCoords(raw))
   f.number = q('flight_number', 'flightNumber', 'train_number', 'trainNumber', 'service')
   f.time = q('departure_time', 'departureTime', 'departure', 'time', 'depart')
   f.until = q('arrival_time', 'arrivalTime', 'arrival')
@@ -2674,15 +3151,19 @@ function facts(raw, html = '', snippet = '', kind = 'hotel') {
     const prices = [...snippet.matchAll(/(?:€|EUR|JPY|¥)\s*\d[\d.,]*|\d[\d.,]*\s*(?:€|EUR|JPY|¥|円)/gi)]
     if (lines[0] && !/^https?:|[€¥]|\d\d:\d\d/.test(lines[0])) f.name = clean(lines[0])
     if (lines[1] && !/[€¥]|\d\d:\d\d/.test(lines[1])) f.place = clean(lines[1])
-    if (prices.length === 1) {
+    if (prices.length >= 1) {
       f.amount = prices[0][0].replace(/[^\d.,]/g, '')
       f.currency = /JPY|¥|円/i.test(prices[0][0]) ? 'JPY' : 'EUR'
       if (/por noche|per night|\/noche/i.test(snippet)) f.scope = 3
-      else if (/total/i.test(snippet)) f.scope = 1
+      else if (/total|grupo/i.test(snippet)) f.scope = 1
+      else if (kind === 'air') f.scope = 0
     }
     const times = snippet.match(/\b\d{1,2}:\d{2}\b/g) || []
     f.time = times[0] || f.time
     f.until = times[1] || f.until
+    if (times.length >= 4) f.back = times[2] + ' → ' + times[3]
+    const stopsMatch = snippet.match(/\b(directo|direct|sin escalas|\d+\s*(?:escala|escalas|stop|stops))\b/i)
+    if (stopsMatch) f.stops = clean(stopsMatch[0])
     const numMatch = snippet.match(/\b(?:[A-Z]{2}|Nozomi|Hikari|Kodama|Hayabusa|Sakura)\s?\d{1,4}\b/i)
     if (numMatch) f.number = numMatch[0]
   }
@@ -2748,7 +3229,7 @@ async function importHotel(idx, raw, text = '') {
   const f = hotelInfo(raw, '', text)
   if (x.booking?.url === raw && !text) return
   const r = {
-    url: raw, name: '', place: '', amount: '', currency: 'EUR', scope: 2,
+    url: raw, name: '', place: '', amount: '', currency: 'EUR', scope: 1,
     units: f.units, mode: f.mode, time: '', until: '', number: '', back: '', note: '', done: false, stamp: b.stamp
   }
   const different =
@@ -2804,7 +3285,7 @@ function hotelPasteRow(b, t) {
   const url = b.r.url || t.x.url || ''
   const busy = loadingHotels.has(b.r)
   return `<div class="hotelPaste">
-    <input type="url" autocomplete="off" spellcheck="false" aria-label="Enlace del hotel en ${esc(t.name)}" placeholder="Pega un enlace de Booking o Airbnb" value="${esc(url)}" onfocus="this.select()" onpaste="inlinePaste(event,${b.idx})" oninput="hotelTyping(this,${b.idx})" onchange="hotelTyped(this,${b.idx})">
+    <input type="url" autocomplete="off" spellcheck="false" aria-label="Enlace del hotel en ${esc(t.name)}" placeholder="Pega enlace de Booking, Airbnb o Google Maps" value="${esc(url)}" onfocus="this.select()" onpaste="inlinePaste(event,${b.idx})" oninput="hotelTyping(this,${b.idx})" onchange="hotelTyped(this,${b.idx})">
     ${url ? btn('×', 'forgetHotel(' + b.idx + ')', 'flat small', 'Quitar hotel') : ''}
   </div>
   <div class="hotelStatus subtle" role="status">${busy ? 'Leyendo datos del enlace…' : ''}</div>`
@@ -2899,7 +3380,6 @@ function bookingCard(b, inline = false) {
   const isJpBook = url && jpBooking(new URL(url))
   const hasAny = Boolean(r.name || url || amount != null)
 
-  // Primary CTA decision (one clear primary action per card)
   let primaryBtn = ''
   if (warn) {
     primaryBtn = btn('Actualizar precio', 'renewQuote(' + idx + ')', 'primary small')
@@ -2914,24 +3394,24 @@ function bookingCard(b, inline = false) {
     primaryBtn = btn('Editar', 'editor(' + idx + ')', 'small')
   }
 
-  // Secondary links grouped cleanly
+  // Secondary links grouped cleanly — ALWAYS keep general Booking search alongside saved hotel URL
   const secLinks = []
   if (h) {
     if (url) {
-      secLinks.push(link(bookingDates(b), isJpBook ? 'Abrir en Booking' : 'Abrir enlace'))
+      secLinks.push(link(bookingDates(b), isJpBook ? 'Abrir hotel en Booking' : 'Abrir enlace'))
     }
-    if (r.name || t.x.stay) {
-      secLinks.push(link(searchMap((r.name || t.x.stay) + ' ' + t.p[5] + ' Japan'), 'Mapa'))
-    }
-    secLinks.push(hotelSearchLinks(t, Boolean(isJpBook)))
+    secLinks.push(link(local(t), hasHotelLocation(t) ? 'Ver hotel en Maps' : 'Maps'))
+    secLinks.push(hotelSearchLinks(t))
   } else if (l) {
     if (url) secLinks.push(link(url, 'Abrir billete'))
-    secLinks.push(link(legURL(b), 'Ver ruta en Maps'))
+    secLinks.push(link(legURL(b), 'Google Maps'))
+    secLinks.push(link(legRome2RioUrl(b), 'Rome2Rio'))
+    if (b.guide?.shinkansen) secLinks.push(link('https://smart-ex.jp/en/index.php', 'SmartEX'))
+    else secLinks.push(link(legNavitimeUrl(), 'NAVITIME'))
   } else if (a) {
     if (url) secLinks.push(link(url, 'Abrir reserva'))
   }
 
-  // Body content tailored by kind
   let bodyHtml = ''
   if (h) {
     const hotelName = r.name || t.x.stay
@@ -2950,7 +3430,7 @@ function bookingCard(b, inline = false) {
     bodyHtml =
       `<div>
         <div class="cardTitle">${isOut ? esc(outLabel) : esc(backLabel)}</div>
-        ${r.name || r.number ? `<div class="cardSub">${esc(r.name || '')}${r.name && r.number ? ' · ' : ''}${esc(r.number || '')}</div>` : `<div class="cardSub">Vuelo pendiente de elegir</div>`}
+        ${r.name || r.number ? `<div class="cardSub">${esc(r.name || '')}${r.name && r.number && !r.name.includes(r.number) ? ' · ' + esc(r.number) : (!r.name ? esc(r.number) : '')}</div>` : `<div class="cardSub">Vuelo pendiente de elegir</div>`}
       </div>
       <div class="cardFacts">
         <span>📅 ${isOut ? 'Ida ' + date(d, true) : 'Vuelta ' + date(d, true)}</span>
@@ -2971,10 +3451,17 @@ function bookingCard(b, inline = false) {
       (r.time || r.until || r.place ? `<div class="cardFacts">
         ${r.time ? `<span>🕒 ${esc(r.time)}${r.until ? ' → ' + esc(r.until) : ''}</span>` : ''}
         ${r.place ? `<span>📍 ${esc(r.place)}</span>` : ''}
-      </div>` : '')
+      </div>` : '') +
+      (b.guide ? `<div class="legGuide">
+        <div><b>Conexión habitual:</b> ${esc(b.guide.line)}</div>
+        <div>⏱ ${esc(b.guide.dur)} · Ref. ${esc(b.guide.fare)}</div>
+      </div>` : '') +
+      (b.fromQuery && b.toQuery ? `<details class="priceDetails mapEmbedBox">
+        <summary>Ver mapa del trayecto (Google Maps)</summary>
+        <iframe loading="lazy" title="Mapa de ${esc(title)}" src="${mapsDirEmbedUrl(b.fromQuery, b.toQuery, b.m)}"></iframe>
+      </details>` : '')
   }
 
-  // Warnings / fetch errors
   let alertHtml = ''
   if (warn) {
     alertHtml = `<div class="callout"><span class="calloutTitle">${esc(warnLabel)}</span>Este precio se guardó con otras fechas u ocupación y se muestra como referencia provisional.</div>`
@@ -2982,7 +3469,6 @@ function bookingCard(b, inline = false) {
     alertHtml = `<div class="callout"><span class="calloutTitle">No pudimos obtener el precio</span>Puedes añadir el importe manualmente para incluirlo en el presupuesto.</div>`
   }
 
-  // Price block with explicit units
   let priceHtml = ''
   if (amount == null) {
     priceHtml = `<div class="priceRow"><span class="pricePending">Precio pendiente</span></div>`
@@ -3043,7 +3529,7 @@ function edgeFlightCard(back) {
     detail = r.back ? `${esc(r.name || 'Vuelo')} · ${esc(r.back)}` : (r.name ? `${esc(r.name)} · Incluido en ida y vuelta` : 'Incluido en vuelo de ida y vuelta')
   } else {
     detail = r.name || r.number
-      ? `${esc(r.name || '')}${r.number ? ' ' + esc(r.number) : ''}${r.time ? ' · ' + esc(r.time) + (r.until ? ' → ' + esc(r.until) : '') : ''}`
+      ? `${esc(r.name || '')}${r.number && !(r.name || '').includes(r.number) ? ' ' + esc(r.number) : ''}${r.time ? ' · ' + esc(r.time) + (r.until ? ' → ' + esc(r.until) : '') : ''}`
       : 'Vuelo pendiente'
   }
   const priceHtml = back && both
@@ -3070,7 +3556,7 @@ function edgeFlightCard(back) {
 
 function legConnector(b) {
   const { r, m, title, amount, warn, warnLabel } = b
-  const extra = [r.name, r.time ? r.time + (r.until ? ' → ' + r.until : '') : ''].filter(Boolean).join(' · ')
+  const extra = [r.name, r.time ? r.time + (r.until ? ' → ' + r.until : '') : b.guide?.dur || ''].filter(Boolean).join(' · ')
   const right = warn
     ? `<span class="warn">⚠ ${esc(warnLabel)}</span>`
     : amount != null
@@ -3095,10 +3581,18 @@ function stepper(t) {
   </div>`
 }
 
+function stopCardCount(x) {
+  if (!x.plan) return 0
+  let totalCards = 0
+  for (let d = 0; d < x.n; d++) totalCards += (x.plan[String(d)] || []).length
+  return totalCards
+}
+
 function stopCard(t) {
   const { i, name, x, start, finish, booking: b } = t
   const r = b.r
   const hotelName = r.name || x.stay
+  const plannedCount = stopCardCount(x)
   const statusChip = b.warn
     ? `<span class="badge warn">${esc(b.warnLabel)}</span>`
     : r.done
@@ -3124,7 +3618,7 @@ function stopCard(t) {
         ${photos[x.id] ? `<img alt="" draggable="false" src="${pic(x.id)}">` : '<span class="thumb">旅</span>'}
         <div class="destText">
           <div class="destTitle"><span class="destIndex">${i + 1}.</span> ${esc(name)}</div>
-          <span class="destDate">${range(start, finish)}</span>
+          <span class="destDate">${range(start, finish)}${plannedCount ? ' · ' + plannedCount + (plannedCount === 1 ? ' plan' : ' planes') : ''}</span>
         </div>
       </button>
       ${stepper(t)}
@@ -3205,11 +3699,352 @@ function home() {
             ${btn('Ver todos', 'go(4)', 'flat small')}
           </div>
           <div class="mt-sm">
-            ${trial.slice(0, 3).map(v => `<div class="line between">${tag(v.cat)} ${link(searchMap(v.title + ' ' + places[v.city][5]), esc(v.title))}</div>`).join('') || '<p class="subtle">Aún no hay sitios guardados. Añade restaurantes, templos o excursiones.</p>'}
+            ${trial.slice(0, 3).map(v => `<div class="line between">${tag(v.cat)} ${link(searchMap(sitePlaceQuery(v, v.city)), esc(v.title))}</div>`).join('') || '<p class="subtle">Aún no hay sitios guardados. Añade restaurantes, templos o excursiones.</p>'}
           </div>
         </section>
       </aside>
     </div>`
+}
+
+/* City Day-by-Day Planning Board (Kanban) */
+function ensurePlan(x) {
+  if (!x.plan || typeof x.plan !== 'object') x.plan = {}
+  return x.plan
+}
+
+function getDayCards(x, dIdx) {
+  return x.plan?.[String(dIdx)] || []
+}
+
+function scheduledSiteDays(x) {
+  const map = new Map()
+  if (!x.plan) return map
+  for (let d = 0; d < x.n; d++) {
+    for (const c of getDayCards(x, d)) {
+      if (c.siteId) {
+        const list = map.get(c.siteId) || []
+        list.push(d + 1)
+        map.set(c.siteId, list)
+      }
+    }
+  }
+  return map
+}
+
+function assignSiteToDay(stopIdx, siteId, dayIdx) {
+  if (dayIdx === '' || dayIdx == null) return
+  const d = Number(dayIdx)
+  const x = s.stops[stopIdx]
+  const site = trial.find(v => v.id === siteId)
+  if (!x || !site || d < 0 || d >= x.n) return
+  edit(() => {
+    const p = ensurePlan(x)
+    const k = String(d)
+    if (!Array.isArray(p[k])) p[k] = []
+    p[k].push({
+      id: 'c-' + uid(),
+      title: site.title,
+      cat: site.cat,
+      time: '',
+      address: site.address || '',
+      url: site.url || '',
+      note: '',
+      siteId: site.id
+    })
+  }, { label: 'Añadir sitio al día ' + (d + 1), toast: site.title + ' → Día ' + (d + 1), undo: true })
+}
+
+function movePlanCard(stopIdx, fromDay, cardId, toDay, dir = 0) {
+  const x = s.stops[stopIdx]
+  if (!x) return
+  const fk = String(fromDay)
+  const tk = String(toDay)
+  const srcList = x.plan?.[fk]
+  if (!Array.isArray(srcList)) return
+  const pos = srcList.findIndex(c => c.id === cardId)
+  if (pos < 0) return
+  if (fk === tk) {
+    const nextPos = pos + dir
+    if (nextPos < 0 || nextPos >= srcList.length) return
+    edit(() => {
+      const [item] = x.plan[fk].splice(pos, 1)
+      x.plan[fk].splice(nextPos, 0, item)
+    }, { label: 'Reordenar tarjeta' })
+    return
+  }
+  edit(() => {
+    const p = ensurePlan(x)
+    const [item] = p[fk].splice(pos, 1)
+    if (!Array.isArray(p[tk])) p[tk] = []
+    p[tk].push(item)
+  }, { label: 'Mover tarjeta de día', toast: 'Movido al Día ' + (Number(toDay) + 1), undo: true })
+}
+
+function deletePlanCard(stopIdx, dayIdx, cardId) {
+  const x = s.stops[stopIdx]
+  const k = String(dayIdx)
+  if (!x?.plan?.[k]) return
+  edit(() => {
+    x.plan[k] = x.plan[k].filter(c => c.id !== cardId)
+  }, { label: 'Quitar tarjeta del planning', toast: 'Tarjeta eliminada', undo: true })
+}
+
+function planCardDragStart(e, stopIdx, dayIdx, cardId) {
+  cardDrag = { stopIdx, dayIdx, cardId }
+  e.dataTransfer?.setData('text/plain', cardId)
+  e.currentTarget?.classList.add('isDragging')
+}
+
+function planCardDragEnd(e) {
+  cardDrag = null
+  e.currentTarget?.classList.remove('isDragging')
+  document.querySelectorAll('.dayCol.dropOver').forEach(el => el.classList.remove('dropOver'))
+}
+
+function dayDragOver(e) {
+  if (!cardDrag) return
+  e.preventDefault()
+  e.currentTarget?.classList.add('dropOver')
+}
+
+function dayDragLeave(e) {
+  e.currentTarget?.classList.remove('dropOver')
+}
+
+function dayDrop(e, stopIdx, targetDay) {
+  e.preventDefault()
+  e.currentTarget?.classList.remove('dropOver')
+  if (!cardDrag || cardDrag.stopIdx !== stopIdx) return
+  const { dayIdx, cardId } = cardDrag
+  cardDrag = null
+  if (String(dayIdx) !== String(targetDay)) {
+    movePlanCard(stopIdx, dayIdx, cardId, targetDay)
+  }
+}
+
+function cityDayNote(stopIdx, dayIdx, val) {
+  if (!noteTyping) {
+    remember('Editar nota del día')
+    noteTyping = true
+  }
+  s.stops[stopIdx].notes[dayIdx] = val
+  persist()
+}
+
+function openPlanCardModal(stopIdx, dayIdx, cardId = '') {
+  const t = T[stopIdx]
+  const x = t.x
+  const existing = cardId ? getDayCards(x, dayIdx).find(c => c.id === cardId) : null
+  const citySites = trial.filter(v => v.city === x.id)
+  const scheduled = scheduledSiteDays(x)
+  const dDate = date(day(t.start, dayIdx))
+
+  const quickPickHtml = !existing && citySites.length ? `
+    <div class="stack">
+      <label>Elegir de tus sitios guardados en ${esc(t.name)}</label>
+      <div class="sitePickerList">
+        ${citySites.map(v => {
+          const days = scheduled.get(v.id)
+          return `<div class="sitePickRow">
+            <div style="min-width:0">
+              <div><b>${symbols[v.cat]} ${esc(v.title)}</b></div>
+              ${v.address ? `<small>${esc(v.address)}</small>` : ''}
+            </div>
+            ${btn(days ? 'Añadir otra vez' : '＋ Añadir', `closeM();assignSiteToDay(${stopIdx},'${esc(v.id)}',${dayIdx})`, 'small primary')}
+          </div>`
+        }).join('')}
+      </div>
+      <div class="divider"><small>O crea una tarjeta nueva para este día:</small></div>
+    </div>` : ''
+
+  const bodyHtml = `<form id="planCardForm" class="stack" onsubmit="event.preventDefault();savePlanCard(${stopIdx},${dayIdx},'${esc(cardId)}')">
+    ${quickPickHtml}
+    <label>Actividad o lugar
+      <input id="pc_title" type="text" required maxlength="300" value="${esc(existing?.title || '')}" placeholder="Ej. Santuario Meiji, mercado Tsukiji, cena en Pontocho" oninput="updateModalMapsPreview('${esc(t.p[5])}')">
+    </label>
+    <div class="fields">
+      <label>Hora o franja (opcional)
+        <input id="pc_time" type="text" maxlength="40" value="${esc(existing?.time || '')}" placeholder="09:30, Mañana, Tarde…">
+      </label>
+      <label>Categoría
+        <select id="pc_cat">${opts(cats.map((c, i) => symbols[i] + ' ' + c), existing?.cat ?? 2)}</select>
+      </label>
+    </div>
+    <label>Ubicación o barrio (Google Maps)
+      <input id="pc_addr" type="text" maxlength="400" value="${esc(existing?.address || '')}" placeholder="Zona, dirección o coordenadas" oninput="updateModalMapsPreview('${esc(t.p[5])}')">
+    </label>
+    <label>Enlace (Google Maps o web, opcional)
+      <input id="pc_url" type="url" maxlength="4500" value="${esc(existing?.url || '')}" placeholder="Pega un enlace de Google Maps para extraer ubicación" oninput="autoExtractPlanUrl()">
+    </label>
+    <div id="pc_mapsPreview" class="secondaryLinks"></div>
+    <label>Nota breve (opcional)
+      <input id="pc_note" type="text" maxlength="400" value="${esc(existing?.note || '')}" placeholder="Entradas, reserva, consejo…">
+    </label>
+    ${!existing ? `<label class="check"><input type="checkbox" id="pc_saveSite">Guardar también en «Sitios» de ${esc(t.name)}</label>` : ''}
+  </form>`
+
+  const footHtml =
+    (existing ? btn('Quitar tarjeta', `closeM();deletePlanCard(${stopIdx},${dayIdx},'${esc(cardId)}')`, 'flat neg') : btn('Cancelar', 'closeM()', 'flat')) +
+    `<button type="submit" form="planCardForm" class="primary">${existing ? 'Guardar cambios' : 'Añadir al día'}</button>`
+
+  show(`${existing ? 'Editar tarjeta' : 'Añadir al Día ' + (dayIdx + 1)} · ${dDate}`, bodyHtml, footHtml)
+  updateModalMapsPreview(t.p[5])
+}
+
+function autoExtractPlanUrl() {
+  const raw = $('pc_url')?.value.trim() || ''
+  if (!safeURL(raw)) return
+  const info = facts(raw, '', '', 'place')
+  if (info.name && $('pc_title') && !$('pc_title').value) $('pc_title').value = info.name
+  if (info.place && $('pc_addr') && !$('pc_addr').value) $('pc_addr').value = info.place
+  const t = T[sel]
+  if (t) updateModalMapsPreview(t.p[5])
+}
+
+function updateModalMapsPreview(cityEn) {
+  const el = $('pc_mapsPreview')
+  if (!el) return
+  const title = $('pc_title')?.value.trim() || ''
+  const addr = $('pc_addr')?.value.trim() || ''
+  const rawUrl = $('pc_url')?.value.trim() || ''
+  const coords = extractCoords(rawUrl)
+  if (!title && !addr && !coords) { el.innerHTML = ''; return }
+  const q = coords || [title, addr, cityEn, 'Japan'].filter(Boolean).join(', ')
+  el.innerHTML = link(searchMap(q), 'Comprobar ubicación en Google Maps')
+}
+
+function savePlanCard(stopIdx, dayIdx, cardId) {
+  const title = $('pc_title')?.value.trim() || ''
+  if (!title) return
+  const time = $('pc_time')?.value.trim() || ''
+  const cat = Number($('pc_cat')?.value || 0)
+  const address = $('pc_addr')?.value.trim() || ''
+  const url = $('pc_url')?.value.trim() || ''
+  const noteText = $('pc_note')?.value.trim() || ''
+  const saveAlso = Boolean($('pc_saveSite')?.checked)
+  if (url && !safeURL(url)) { say('Usa un enlace válido (https://…)'); return }
+
+  const x = s.stops[stopIdx]
+  closeM()
+  edit(() => {
+    const p = ensurePlan(x)
+    const k = String(dayIdx)
+    if (!Array.isArray(p[k])) p[k] = []
+    let linkedSiteId = ''
+    if (!cardId && saveAlso) {
+      linkedSiteId = uid()
+      trial.unshift({ id: linkedSiteId, time: Date.now(), author: me || 'Invitado', votes: [], msg: '', title, url, address, city: x.id, cat })
+    }
+    if (cardId) {
+      const idx = p[k].findIndex(c => c.id === cardId)
+      if (idx >= 0) p[k][idx] = { ...p[k][idx], title, time, cat, address, url, note: noteText }
+    } else {
+      p[k].push({ id: 'c-' + uid(), title, time, cat, address, url, note: noteText, siteId: linkedSiteId })
+    }
+  }, { label: cardId ? 'Editar tarjeta' : 'Añadir tarjeta al planning', toast: cardId ? 'Tarjeta actualizada' : 'Añadida al Día ' + (dayIdx + 1), undo: true })
+}
+
+function cityBoardView(t) {
+  const { x, i, name } = t
+  const citySites = trial.filter(v => v.city === x.id)
+  const scheduled = scheduledSiteDays(x)
+  const unscheduledSites = citySites.filter(v => !scheduled.has(v.id))
+
+  // Check if any cards exist on overflow days (after shortening nights)
+  const overflowCards = []
+  if (x.plan) {
+    for (const [k, arrCards] of Object.entries(x.plan)) {
+      const dNum = Number(k)
+      if (Number.isInteger(dNum) && dNum >= x.n && Array.isArray(arrCards) && arrCards.length) {
+        for (const c of arrCards) overflowCards.push({ fromDay: dNum, card: c })
+      }
+    }
+  }
+
+  const dayOpts = Array.from({ length: x.n }, (_, d) => `<option value="${d}">Día ${d + 1} (${date(day(t.start, d))})</option>`).join('')
+
+  const poolHtml = (unscheduledSites.length || overflowCards.length) ? `
+    <section class="unassignedStrip">
+      <div class="between">
+        <div>
+          <h3>Sitios disponibles para añadir al planning</h3>
+          <small>Elige un día para añadir cada sitio al tablón.</small>
+        </div>
+        ${btn('＋ Nuevo sitio', 'idea(' + x.id + ')', 'small flat')}
+      </div>
+      <div class="sitePoolGrid">
+        ${unscheduledSites.map(v => `
+          <div class="poolChip">
+            <span>${symbols[v.cat]} <b>${esc(v.title)}</b></span>
+            <select aria-label="Añadir ${esc(v.title)} a un día" onchange="assignSiteToDay(${i},'${esc(v.id)}',this.value);this.value=''">
+              <option value="">＋ Al día…</option>
+              ${dayOpts}
+            </select>
+          </div>`).join('')}
+        ${overflowCards.map(({ fromDay, card }) => `
+          <div class="poolChip" style="border-color:var(--warn-border)">
+            <span>⚠ <b>${esc(card.title)}</b> <small>(era Día ${fromDay + 1})</small></span>
+            <select aria-label="Mover ${esc(card.title)} a un día" onchange="if(this.value!=='')movePlanCard(${i},${fromDay},'${esc(card.id)}',+this.value)">
+              <option value="">Mover a…</option>
+              ${dayOpts}
+            </select>
+          </div>`).join('')}
+      </div>
+    </section>` : ''
+
+  const colsHtml = Array.from({ length: x.n }, (_, d) => {
+    const cards = getDayCards(x, d)
+    const dStr = date(day(t.start, d))
+    const ideaText = t.p[4].split('|')[d] || 'Día libre'
+    return `<section class="dayCol" ondragover="dayDragOver(event)" ondragleave="dayDragLeave(event)" ondrop="dayDrop(event,${i},${d})">
+      <div class="dayColHead">
+        <div>
+          <div class="dayColTitle">Día ${d + 1} · ${dStr}</div>
+          <div class="dayColSub">${esc(ideaText)}</div>
+        </div>
+        ${cards.length ? link(dayRouteMapsUrl(t, d), 'Mapa del día', 'small') : ''}
+      </div>
+      <div class="planCardList">
+        ${cards.length ? cards.map((c, idx) => {
+          const q = sitePlaceQuery(c, x.id)
+          const moveSelect = x.n > 1 ? `<select aria-label="Mover tarjeta a otro día" style="width:auto;min-height:30px;margin:0;padding:2px 6px;font-size:12px" onchange="if(this.value!=='${d}')movePlanCard(${i},${d},'${esc(c.id)}',+this.value)">
+            ${Array.from({ length: x.n }, (_, od) => `<option value="${od}" ${od === d ? 'selected' : ''}>Día ${od + 1}</option>`).join('')}
+          </select>` : ''
+          return `<article class="planCard" draggable="true" ondragstart="planCardDragStart(event,${i},${d},'${esc(c.id)}')" ondragend="planCardDragEnd(event)">
+            <div class="planCardTop">
+              ${c.time ? `<span class="planTime">🕒 ${esc(c.time)}</span>` : ''}
+              <span class="chip"><i class="chipDot" style="--c:${tones[c.cat]}"></i>${symbols[c.cat]} ${cats[c.cat]}</span>
+            </div>
+            <div class="planCardTitle">${esc(c.title)}</div>
+            ${c.address ? `<div class="planCardAddr">📍 ${esc(c.address)}</div>` : ''}
+            ${c.note ? `<small>${esc(c.note)}</small>` : ''}
+            <div class="planCardActions">
+              <div class="secondaryLinks" style="gap:8px;font-size:12px">
+                ${btn('Ver en mapa', `focusCityMap('${esc(c.title).replaceAll("'", "\\'")}','${esc(q).replaceAll("'", "\\'")}','${esc(safeURL(c.url))}')`, 'miniBtn')}
+                ${link(searchMap(q), 'Maps')}
+                ${hasHotelLocation(t) ? link(mapsDirUrl(hotelPlaceQuery(t), q, 'transit'), 'Desde hotel') : ''}
+              </div>
+              <div class="planCardBtns">
+                ${idx > 0 ? btn('↑', `movePlanCard(${i},${d},'${esc(c.id)}',${d},-1)`, 'miniBtn', 'Subir tarjeta') : ''}
+                ${idx < cards.length - 1 ? btn('↓', `movePlanCard(${i},${d},'${esc(c.id)}',${d},1)`, 'miniBtn', 'Bajar tarjeta') : ''}
+                ${moveSelect}
+                ${btn('✎', `openPlanCardModal(${i},${d},'${esc(c.id)}')`, 'miniBtn', 'Editar tarjeta')}
+                ${btn('×', `deletePlanCard(${i},${d},'${esc(c.id)}')`, 'miniBtn neg', 'Quitar tarjeta')}
+              </div>
+            </div>
+          </article>`
+        }).join('') : '<p class="subtle" style="padding:6px 2px">Sin tarjetas todavía. Añade sitios o arrastra aquí.</p>'}
+      </div>
+      ${btn('＋ Añadir tarjeta', `openPlanCardModal(${i},${d})`, 'small')}
+      <div class="dayNoteBox">
+        <label>Nota del día ${d + 1}
+          <textarea rows="2" oninput="cityDayNote(${i},${d},this.value)" onblur="noteTyping=false;persist()" placeholder="Horarios, entradas, consejos…">${esc(x.notes[d] || '')}</textarea>
+        </label>
+      </div>
+    </section>`
+  }).join('')
+
+  return `${poolHtml}<div class="dayBoard">${colsHtml}</div>`
 }
 
 /* City detail view */
@@ -3217,7 +4052,92 @@ function city() {
   const t = T[sel]
   const { name, x, i } = t
   const items = trial.filter(v => v.city === x.id)
-  const q = t.p[5] + ', Japan'
+  const plannedCount = stopCardCount(x)
+  const hotelReady = hasHotelLocation(t)
+
+  // Resolve active Google Map focus for this city
+  let mapLabel = name
+  let mapQuery = t.p[5] + ', Japan'
+  let mapZoom = 13
+  let mapMode = 'city'
+  if (cityMapTarget && typeof cityMapTarget === 'object') {
+    mapLabel = cityMapTarget.label
+    mapQuery = cityMapTarget.query
+    mapZoom = 15
+    mapMode = 'custom'
+  } else if (cityMapTarget !== 'city' && hotelReady) {
+    mapLabel = t.booking.r.name || x.stay || 'Hotel'
+    mapQuery = hotelPlaceQuery(t)
+    mapZoom = 15
+    mapMode = 'hotel'
+  }
+
+  let contentHtml = ''
+  if (cityTab === 1) {
+    contentHtml = cityBoardView(t)
+  } else if (cityTab === 2) {
+    contentHtml = `<section class="panel stack">
+      <div class="between">
+        <div>
+          <h2>Sitios guardados en ${esc(name)}</h2>
+          <small>Añade lugares aquí y pásalos al tablón de días cuando quieras.</small>
+        </div>
+        ${btn('＋ Añadir sitio', 'idea(' + x.id + ')', 'primary small')}
+      </div>
+      <div class="cards">${posts(items, i)}</div>
+    </section>`
+  } else {
+    contentHtml = `<div class="columns">
+      <div class="stack">
+        ${bookingCard(t.booking, true)}
+        <section class="panel stack">
+          <div class="between">
+            <div>
+              <h2>Planning por días</h2>
+              <small>${nightsLabel(x.n)} · ${plannedCount === 0 ? 'Sin tarjetas asignadas' : plannedCount + (plannedCount === 1 ? ' tarjeta planificada' : ' tarjetas planificadas')}</small>
+            </div>
+            ${btn('Abrir tablón de días →', 'setCityTab(1)', 'primary small')}
+          </div>
+          ${Array.from({ length: Math.min(x.n, 4) }, (_, d) => {
+            const cards = getDayCards(x, d)
+            return `<div class="line between">
+              <div>
+                <b>Día ${d + 1} · ${date(day(t.start, d))}</b>
+                <div class="subtle">${cards.length ? cards.map(c => symbols[c.cat] + ' ' + esc(c.title)).join(' · ') : esc(x.notes[d] || t.p[4].split('|')[d] || 'Día libre')}</div>
+              </div>
+              ${cards.length ? link(dayRouteMapsUrl(t, d), 'Ruta Maps', 'small') : btn('＋ Plan', `setCityTab(1);openPlanCardModal(${i},${d})`, 'flat small')}
+            </div>`
+          }).join('')}
+          ${x.n > 4 ? `<small>Hay ${x.n - 4} días más en el tablón.</small>` : ''}
+        </section>
+        <div>${btn('Eliminar ' + name, 'removeStop(' + i + ')', 'flat neg small', '', T.length === 1)}</div>
+      </div>
+      <aside class="side">
+        <section class="panel" id="cityMapCard">
+          <div class="between">
+            <h2>Mapa · ${esc(mapLabel)}</h2>
+            ${link(searchMap(mapQuery), 'Abrir Maps')}
+          </div>
+          <div class="mapControls">
+            ${hotelReady ? btn('🛏️ Hotel', 'cityMapTarget=null;draw()', mapMode === 'hotel' ? 'sel' : '') : ''}
+            ${btn('🏙️ ' + name, "cityMapTarget='city';draw()", mapMode === 'city' ? 'sel' : '')}
+            ${mapMode === 'custom' ? `<span class="badge info">📍 ${esc(mapLabel)}</span>` : ''}
+          </div>
+          <iframe title="Mapa de ${esc(mapLabel)}" src="${mapsEmbedUrl(mapQuery, mapZoom)}"></iframe>
+          ${mapMode === 'custom' && hotelReady ? `<div class="mt-sm">${link(mapsDirUrl(hotelPlaceQuery(t), mapQuery, 'transit'), 'Cómo llegar desde el hotel (transporte público)')}</div>` : ''}
+          <form class="flex mt" onsubmit="event.preventDefault();focusCityMap($('findPlace').value,$('findPlace').value+', '+T[sel].p[5]+', Japan')">
+            <input style="flex:1;margin:0" id="findPlace" placeholder="Buscar lugar en el mapa…" required>
+            <button type="submit" class="small">Ver aquí</button>
+          </form>
+          ${(i || i < T.length - 1) ? `<div class="divider stack">
+            ${i ? link(way(T[i - 1], t), 'Llegar desde ' + T[i - 1].name) : ''}
+            ${i < T.length - 1 ? link(way(t, T[i + 1]), 'Ir hacia ' + T[i + 1].name) : ''}
+          </div>` : ''}
+        </section>
+      </aside>
+    </div>`
+  }
+
   return `<div class="between heading">
       ${btn('‹ Volver a Ruta', 'go(0)', 'flat')}
       <select style="width:auto;margin:0" aria-label="Cambiar de ciudad" onchange="enterCity(+this.value)">${opts(T.map(z => z.name), i)}</select>
@@ -3229,71 +4149,213 @@ function city() {
       </div>
       ${stepper(t)}
     </section>
-    <div class="columns">
-      <div class="stack">
-        ${bookingCard(t.booking, true)}
-        <section class="panel">
-          <div class="between heading">
-            <h2>Sitios en ${esc(name)}</h2>
-            ${btn('＋ Añadir sitio', 'idea(' + x.id + ')', 'small')}
-          </div>
-          ${posts(items)}
-        </section>
-        <details class="sectionBox">
-          <summary>Planes por día (${nightsLabel(x.n)})</summary>
-          <div class="mt">
-            ${Array.from({ length: x.n }, (_, j) => `<div class="line"><small>${date(day(t.start, j))}</small><p>${esc(x.notes[j] || dayInfo(t.d + j).idea)}</p></div>`).join('')}
-            <div class="mt">${btn('Editar notas en Calendario', 'agenda(' + i + ')', 'small')}</div>
-          </div>
-        </details>
-        <div>${btn('Eliminar ' + name, 'removeStop(' + i + ')', 'flat neg small', '', T.length === 1)}</div>
-      </div>
-      <aside class="side">
-        <section class="panel">
-          <div class="between">
-            <h2>Mapa</h2>
-            ${link(local(t), 'Google Maps')}
-          </div>
-          <iframe title="Mapa de ${esc(name)}" src="https://maps.google.com/maps?q=${encodeURIComponent(q)}&hl=es&z=13&output=embed"></iframe>
-          <form class="flex" onsubmit="event.preventDefault();window.open(searchMap($('findPlace').value+' '+T[sel].p[5]+' Japan'),'_blank','noopener')">
-            <input style="flex:1;margin:0" id="findPlace" placeholder="Buscar restaurantes, templos…" required>
-            <button type="submit" class="small">Buscar ↗</button>
-          </form>
-          ${(i || i < T.length - 1) ? `<div class="divider stack">
-            ${i ? link(way(T[i - 1], t), 'Cómo llegar desde ' + T[i - 1].name) : ''}
-            ${i < T.length - 1 ? link(way(t, T[i + 1]), 'Cómo ir a ' + T[i + 1].name) : ''}
-          </div>` : ''}
-        </section>
-      </aside>
-    </div>`
+    <div class="subtabs" role="tablist" aria-label="Vistas de ${esc(name)}">
+      ${btn('Resumen y hotel', 'setCityTab(0)', cityTab === 0 ? 'active' : '')}
+      ${btn('🗓️ Tablón de días (' + nightsLabel(x.n) + ')', 'setCityTab(1)', cityTab === 1 ? 'active' : '')}
+      ${btn('📍 Sitios (' + items.length + ')', 'setCityTab(2)', cityTab === 2 ? 'active' : '')}
+    </div>
+    ${contentHtml}`
 }
 
-/* Flights, Hotels, Transport tabs */
+function setCityTab(n) {
+  cityTab = n
+  draw()
+}
+
+/* Flights & Skyscanner Automation + In-Page Comparison */
 function sky(from, to, d, b) {
   const code = c => c === 'TYO' ? 'tyoa' : c.toLowerCase()
   const short = d => d.slice(2).replaceAll('-', '')
   return 'https://www.skyscanner.es/transporte/vuelos/' + code(from) + '/' + code(to) + '/' + short(d) + '/' + (b ? short(b) + '/' : '') + '?adultsv2=' + s.people + '&cabinclass=economy&currency=EUR&rtn=' + (b ? 1 : 0)
 }
 
-function flightSearchProviders() {
+function skyMulti(from1, to1, d1, from2, to2, d2) {
+  const code = c => c === 'TYO' ? 'tyoa' : c.toLowerCase()
+  const short = d => d.slice(2).replaceAll('-', '')
+  if (to1 === from2 && from1 === to2) return sky(from1, to1, d1, d2)
+  return `https://www.skyscanner.es/transporte/vuelos-multiples-destinos/?adultsv2=${s.people}&cabinclass=economy&currency=EUR&leg0=${code(from1)}-${code(to1)}-${short(d1)}&leg1=${code(from2)}-${code(to2)}-${short(d2)}`
+}
+
+function addFlightOptionFromPaste() {
+  const rawText = $('skyPaste')?.value.trim() || ''
+  if (!rawText) { say('Pega un resultado de Skyscanner o un enlace'); return }
+  const urlMatch = rawText.match(/https?:\/\/[^\s<>"]+/i)?.[0] || ''
+  const cleanText = rawText.replace(urlMatch, '').trim()
+  const f = facts(urlMatch, '', cleanText, 'air')
+  if (!f.name && f.amount == null && !f.time) {
+    say('No se detectó aerolínea ni precio. Prueba el botón «Añadir opción».')
+    return
+  }
+  const opt = {
+    id: 'fo-' + uid(),
+    airline: f.name || 'Opción Skyscanner',
+    number: f.number || '',
+    time: f.time ? f.time + (f.until ? ' → ' + f.until : '') : '',
+    back: f.back || '',
+    stops: f.stops || '',
+    baggage: '',
+    amount: f.amount != null ? f.amount : '',
+    currency: f.currency || 'EUR',
+    scope: f.scope === 1 ? 1 : 0,
+    source: urlMatch.includes('skyscanner') ? 'Skyscanner' : urlMatch.includes('kayak') ? 'KAYAK' : 'Buscador',
+    url: safeURL(urlMatch)
+  }
+  edit(() => {
+    if (!Array.isArray(s.flightOptions)) s.flightOptions = []
+    s.flightOptions.unshift(opt)
+    s.flightOptions = s.flightOptions.slice(0, 12)
+  }, { label: 'Añadir opción de vuelo', toast: 'Opción añadida al comparador', undo: true })
+}
+
+function openFlightOptionModal() {
+  const bodyHtml = `<form id="flightOptForm" class="stack" onsubmit="event.preventDefault();saveFlightOption()">
+    <div class="fields">
+      <label>Aerolínea<input id="fo_airline" type="text" required placeholder="Ej. Iberia, ANA, Qatar Airways"></label>
+      <label>Nº vuelo (opcional)<input id="fo_number" type="text" placeholder="IB6801"></label>
+    </div>
+    <div class="fields">
+      <label>Horario ida<input id="fo_time" type="text" placeholder="11:20 → 08:40"></label>
+      <label>Horario vuelta<input id="fo_back" type="text" placeholder="11:00 → 18:30"></label>
+    </div>
+    <div class="fields">
+      <label>Escalas<input id="fo_stops" type="text" placeholder="Directo / 1 escala"></label>
+      <label>Equipaje<input id="fo_baggage" type="text" placeholder="Maleta 23 kg"></label>
+    </div>
+    <div class="fields">
+      <label>Precio<input id="fo_amount" type="number" step="0.01" min="0" required placeholder="850"></label>
+      <label>Unidad<select id="fo_scope"><option value="0">Por persona (€)</option><option value="1">Grupo completo (€)</option></select></label>
+    </div>
+    <label>Enlace de la oferta (opcional)<input id="fo_url" type="url" placeholder="https://www.skyscanner.es/…"></label>
+  </form>`
+  show('Añadir opción para comparar', bodyHtml, `${btn('Cancelar', 'closeM()', 'flat')}<button type="submit" form="flightOptForm" class="primary">Guardar opción</button>`)
+}
+
+function saveFlightOption() {
+  const airline = $('fo_airline')?.value.trim() || ''
+  const amtRaw = $('fo_amount')?.value.trim() || ''
+  if (!airline || amtRaw === '') return
+  const url = $('fo_url')?.value.trim() || ''
+  if (url && !safeURL(url)) { say('Usa un enlace válido'); return }
+  const opt = {
+    id: 'fo-' + uid(),
+    airline,
+    number: $('fo_number')?.value.trim() || '',
+    time: $('fo_time')?.value.trim() || '',
+    back: $('fo_back')?.value.trim() || '',
+    stops: $('fo_stops')?.value.trim() || '',
+    baggage: $('fo_baggage')?.value.trim() || '',
+    amount: Number(amtRaw),
+    currency: 'EUR',
+    scope: Number($('fo_scope')?.value || 0),
+    source: url.includes('skyscanner') ? 'Skyscanner' : 'Comparador',
+    url
+  }
+  closeM()
+  edit(() => {
+    if (!Array.isArray(s.flightOptions)) s.flightOptions = []
+    s.flightOptions.unshift(opt)
+    s.flightOptions = s.flightOptions.slice(0, 12)
+  }, { label: 'Añadir opción de vuelo', toast: 'Opción guardada', undo: true })
+}
+
+function pickFlightOption(optId) {
+  const opt = (s.flightOptions || []).find(o => o.id === optId)
+  if (!opt) return
+  const b = byKind('air')[0]
+  const times = (opt.time || '').match(/\b\d{1,2}:\d{2}\b/g) || []
+  const r = {
+    name: opt.airline,
+    url: opt.url || '',
+    checkedPrice: true,
+    place: `MAD → ${arr}` + (s.singleTicket !== false ? ` / ${dep} → MAD` : ''),
+    baggage: opt.baggage || '',
+    stops: opt.stops || '',
+    amount: opt.amount === '' ? '' : Number(opt.amount),
+    currency: opt.currency || 'EUR',
+    scope: opt.scope ?? 0,
+    units: 1,
+    mode: 4,
+    time: times[0] || '',
+    until: times[1] || '',
+    number: opt.number || '',
+    back: opt.back || '',
+    note: '',
+    done: false,
+    stamp: b.stamp
+  }
+  captureQuote(r, b, opt.source || 'Skyscanner')
+  edit(() => {
+    if (!s.services) s.services = {}
+    s.services[b.key] = r
+  }, { label: 'Elegir vuelo', toast: opt.airline + ' elegido como vuelo del viaje', undo: true })
+}
+
+function removeFlightOption(optId) {
+  edit(() => {
+    s.flightOptions = (s.flightOptions || []).filter(o => o.id !== optId)
+  }, { label: 'Quitar opción de vuelo', toast: 'Opción eliminada', undo: true })
+}
+
+function flightSearchHub() {
   const kayak = 'https://www.kayak.es/flights/MAD-' + arr + '/' + s.start + '/' + (arr === dep ? '' : dep + '-MAD/') + end + '/' + s.people + 'adults?sort=bestflight_a'
   const google = 'https://www.google.com/travel/flights?q=' + encodeURIComponent('Flights MAD to ' + arr + ' on ' + s.start + ' and ' + dep + ' to MAD on ' + end + ' for ' + s.people + ' adults') + '&curr=EUR'
-  return `<details class="sectionBox mt" id="flightSearch">
-    <summary>Buscar vuelos en buscadores externos</summary>
-    <div class="stack mt">
-      <div class="flex">
-        ${link(google, 'Google Flights', 'link small')}
-        ${link(kayak, 'KAYAK', 'link small')}
-        ${link(sky('MAD', arr, s.start, end), 'Skyscanner · Ida y vuelta (' + arr + ')', 'link small')}
-        ${arr !== dep ? link(sky('MAD', dep, s.start, end), 'Skyscanner · Ida y vuelta (' + dep + ')', 'link small') : ''}
+  const skyMain = arr === dep ? sky('MAD', arr, s.start, end) : skyMulti('MAD', arr, s.start, dep, 'MAD', end)
+  const options = s.flightOptions || []
+  const routeDesc = `MAD → ${arr} (${date(s.start)}) · ${dep} → MAD (${date(end)}) · ${peopleLabel(s.people)}`
+
+  const chosenAir = byKind('air')[0]?.r || {}
+  return `<section class="flightHub mt">
+    <div class="between">
+      <div>
+        <h2>Buscar y comparar vuelos automáticamente</h2>
+        <small>Sincronizado con tu itinerario: <b>${esc(routeDesc)}</b></small>
       </div>
-      <div class="flex">
-        ${link(sky('MAD', arr, s.start), 'Skyscanner · Solo ida MAD → ' + arr, 'small')}
-        ${link(sky(dep, 'MAD', end), 'Skyscanner · Solo vuelta ' + dep + ' → MAD', 'small')}
-      </div>
-      <small>Comprueba equipaje, escalas y aeropuertos en cada buscador antes de guardar el precio.</small>
+      ${btn('＋ Añadir opción', 'openFlightOptionModal()', 'small')}
     </div>
-  </details>`
+    <div class="providerRow">
+      ${link(skyMain, arr === dep ? 'Abrir en Skyscanner (Ida y vuelta)' : 'Abrir en Skyscanner (Multidestino)', 'link skyBtn small')}
+      ${link(google, 'Google Flights', 'link small')}
+      ${link(kayak, 'KAYAK', 'link small')}
+      ${arr !== dep ? link(sky('MAD', arr, s.start, end), 'Skyscanner ida/vuelta ' + arr, 'link small') : ''}
+      ${arr !== dep ? link(sky('MAD', dep, s.start, end), 'Skyscanner ida/vuelta ' + dep, 'link small') : ''}
+      ${link(sky('MAD', arr, s.start), 'Solo ida MAD → ' + arr, 'small')}
+      ${link(sky(dep, 'MAD', end), 'Solo vuelta ' + dep + ' → MAD', 'small')}
+    </div>
+    <div class="divider stack">
+      <label>Pegar resultado copiado de Skyscanner para comparar aquí
+        <textarea id="skyPaste" rows="2" placeholder="Copia cualquier oferta de Skyscanner (aerolínea, horarios, escalas, precio €) o enlace y pégala aquí…"></textarea>
+      </label>
+      <div class="between">
+        <small>Skyscanner y Google Flights bloquean vistas embebidas en páginas estáticas; al pegar aquí una oferta la guardas para comparar en grupo.</small>
+        ${btn('Añadir al comparador', 'addFlightOptionFromPaste()', 'small primary')}
+      </div>
+    </div>
+    ${options.length ? `<div class="divider">
+      <h3 class="heading">Opciones guardadas (${options.length})</h3>
+      <div class="offerGrid">
+        ${options.map(o => {
+          const perPers = o.amount === '' ? null : (o.scope === 1 ? Number(o.amount) / s.people : Number(o.amount))
+          const isChosen = Boolean(chosenAir.name && chosenAir.name === o.airline && String(chosenAir.amount) === String(o.amount))
+          const titleLine = esc(o.airline) + (o.number && !o.airline.includes(o.number) ? ' · ' + esc(o.number) : '')
+          return `<article class="offerCard">
+            <div class="between">
+              <b>${titleLine}</b>
+              <small>${esc(o.source || 'Skyscanner')}</small>
+            </div>
+            <div class="subtle">${[o.time && 'Ida ' + o.time, o.back && 'Vuelta ' + o.back, o.stops, o.baggage].filter(Boolean).map(esc).join(' · ') || 'Sin horarios detallados'}</div>
+            <div class="between mt-sm">
+              <b>${perPers == null ? 'Sin precio' : cur(perPers) + '/pers.'}</b>
+              <div class="flex" style="gap:6px">
+                ${o.url ? link(o.url, 'Ver', 'small') : ''}
+                ${isChosen ? '<span class="badge ok">✓ Elegido</span>' : btn('Elegir este vuelo', `pickFlightOption('${esc(o.id)}')`, 'small primary')}
+                ${btn('×', `removeFlightOption('${esc(o.id)}')`, 'miniBtn neg', 'Quitar opción')}
+              </div>
+            </div>
+          </article>`
+        }).join('')}
+      </div>
+    </div>` : ''}
+  </section>`
 }
 
 function collection(k) {
@@ -3315,12 +4377,12 @@ function collection(k) {
         <label>Aeropuerto de regreso<select onchange="edit(()=>s.leave=+this.value)">${opts(airports, s.leave)}</select></label>
       </div>
     </div>` : ''}
-    ${k === 'leg' ? '<p class="subtle heading">Los medios sugeridos son orientativos. Añade horarios y precios cuando elijas cada servicio.</p>' : ''}
+    ${k === 'leg' ? '<p class="subtle heading">Cada trayecto se enlaza automáticamente con los hoteles y aeropuertos de tu itinerario en Google Maps, Rome2Rio y operadores de Japón.</p>' : ''}
     <div class="${gridClass}">${set.map(b => bookingCard(b)).join('')}</div>
-    ${k === 'air' ? flightSearchProviders() : ''}`
+    ${k === 'air' ? flightSearchHub() : ''}`
 }
 
-/* Calendar */
+/* Calendar (synced with Day Planner Cards!) */
 function agenda(i) {
   focusN = T[i].d
   offset = 0
@@ -3335,6 +4397,7 @@ function dayInfo(n) {
     t, idx,
     name: t ? t.name : n === 0 ? 'Ida' : 'Vuelta',
     note: t ? t.x.notes[idx] || '' : n === 0 ? s.outNote : s.returnNote,
+    cards: t ? getDayCards(t.x, idx) : [],
     idea: t ? t.p[4].split('|')[idx] || 'Día libre' : n === 0 ? 'Salida de Madrid hacia ' + arr : 'Regreso desde ' + dep + ' hacia Madrid'
   }
 }
@@ -3376,14 +4439,15 @@ function calendar() {
     html += `<section class="panel"><h2>${dt.toLocaleDateString('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</h2><div class="cal">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(t => '<i>' + t + '</i>').join('')}${'<i></i>'.repeat((dt.getUTCDay() + 6) % 7)}`
     for (let d = a; d.slice(0, 7) === a.slice(0, 7); d = day(d, 1)) {
       const n = diff(d, s.start)
-      const { t, name, note: noteVal } = dayInfo(n)
+      const { t, name, note: noteVal, cards } = dayInfo(n)
       const active = n >= 0 && n <= N + 1
       const c = t ? colors[t.i % 8] : '#7cc0ff'
-      html += `<button type="button" onclick="choose('${d}')" class="${!active ? 'plain' : n === focusN ? 'today' : ''}" style="${active ? 'background:' + c + '24;color:' + c : ''}">${Number(d.slice(8))}<b ${n === focusN ? 'id="marker"' : ''}>${active && noteVal ? ' •' : ''}</b><span>${active ? esc(name) : '&nbsp;'}</span></button>`
+      const hasContent = Boolean(noteVal || cards.length)
+      html += `<button type="button" onclick="choose('${d}')" class="${!active ? 'plain' : n === focusN ? 'today' : ''}" style="${active ? 'background:' + c + '24;color:' + c : ''}">${Number(d.slice(8))}<b ${n === focusN ? 'id="marker"' : ''}>${active && hasContent ? ' •' : ''}</b><span>${active ? esc(name) : '&nbsp;'}</span></button>`
     }
     html += '</div></section>'
   }
-  const { t, name, note: noteVal, idea } = dayInfo(focusN)
+  const { t, idx, name, note: noteVal, cards, idea } = dayInfo(focusN)
   return `<div class="between heading">
       <h1>Calendario</h1>
       <div class="flex">
@@ -3396,28 +4460,46 @@ function calendar() {
       ${['Ver y anotar días', 'Cambiar salida', 'Cambiar vuelta'].map((v, i) => btn(v, 'calAction=' + i + ';draw()', i === calAction ? 'sel' : '')).join('')}
     </div>
     <div class="months">${html}</div>
-    <section class="panel mt" id="noteBox">
+    <section class="panel mt stack" id="noteBox">
       <div class="between">
         <h2>${date(day(s.start, focusN), true)} · ${esc(name)}</h2>
-        ${t ? `<div class="secondaryLinks">${link(local(t), 'Google Maps')}${hotelSearchLinks(t)}</div>` : ''}
+        ${t ? `<div class="flex">
+          ${btn('Abrir tablón de ' + name, `enterCity(${t.i},1)`, 'small primary')}
+          ${link(cards.length ? dayRouteMapsUrl(t, idx) : local(t), cards.length ? 'Ruta del día en Maps' : 'Google Maps', 'small')}
+        </div>` : ''}
       </div>
-      <p class="subtle mt-sm">${esc(idea)}</p>
+      <p class="subtle">${esc(idea)}</p>
+      ${cards.length ? `<div class="stack">${cards.map(c => `<div class="between line">
+        <span>${c.time ? `<span class="planTime">${esc(c.time)}</span> ` : ''}${symbols[c.cat]} <b>${esc(c.title)}</b>${c.address ? ` <small>· ${esc(c.address)}</small>` : ''}</span>
+        ${link(searchMap(sitePlaceQuery(c, t.x.id)), 'Maps', 'small')}
+      </div>`).join('')}</div>` : ''}
       <textarea rows="3" oninput="note(this.value)" onblur="noteTyping=false;persist()" placeholder="Apunta horarios, entradas o planes del grupo…" aria-label="Notas del día">${esc(noteVal)}</textarea>
     </section>`
 }
 
-/* Places / Sitios */
+/* Places / Sitios (with 1-click Assign to Day + Automatic Google Maps) */
 function tag(i) {
   return `<span class="chip"><i class="chipDot" style="--c:${tones[i]}"></i>${symbols[i]} ${cats[i]}</span>`
 }
 
-function posts(items) {
+function posts(items, cityStopIdx = -1) {
   return items.map(v => {
     const k = trial.indexOf(v)
-    const t = T.find(t => t.x.id === v.city)
-    const q = places[v.city][5] + ' Japan'
+    const t = cityStopIdx >= 0 ? T[cityStopIdx] : T.find(t => t.x.id === v.city)
     const url = safeURL(v.url)
-    const destQ = v.title + ' ' + (v.address || q)
+    const q = sitePlaceQuery(v, v.city)
+    const dayPicker = t ? (() => {
+      const scheduled = scheduledSiteDays(t.x).get(v.id)
+      const dayOptions = Array.from({ length: t.x.n }, (_, d) => `<option value="${d}">Día ${d + 1} (${date(day(t.start, d))})</option>`).join('')
+      return `<div class="flex" style="gap:6px">
+        ${scheduled ? `<span class="badge ok">En Día ${scheduled.join(', ')}</span>` : ''}
+        <select aria-label="Añadir ${esc(v.title)} al tablón de ${esc(t.name)}" style="width:auto;min-height:34px;margin:0;padding:4px 8px;font-size:12px" onchange="assignSiteToDay(${t.i},'${esc(v.id)}',this.value);this.value=''">
+          <option value="">＋ Al tablón…</option>
+          ${dayOptions}
+        </select>
+      </div>`
+    })() : ''
+
     return `<article class="panel bookingCard">
       <div class="cardHeader">
         ${tag(v.cat)}
@@ -3430,11 +4512,13 @@ function posts(items) {
         <div class="cardTitle">${esc(v.title)}</div>
         <div class="cardSub">${esc(v.address || places[v.city][0])}</div>
       </div>
+      ${dayPicker}
       <div class="cardFooter">
         <div class="secondaryLinks">
+          ${cityStopIdx >= 0 ? btn('Ver en mapa', `focusCityMap('${esc(v.title).replaceAll("'", "\\'")}','${esc(q).replaceAll("'", "\\'")}','${esc(url)}')`, 'flat small') : ''}
           ${url ? link(url, 'Abrir enlace') : ''}
-          ${link(searchMap(destQ), 'Maps')}
-          ${link('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destQ) + (t?.x.stay ? '&origin=' + encodeURIComponent(t.x.stay + ' ' + q) : '') + '&travelmode=transit', t?.x.stay ? 'Desde el hotel' : 'Cómo llegar')}
+          ${link(searchMap(q), 'Google Maps')}
+          ${t && hasHotelLocation(t) ? link(mapsDirUrl(hotelPlaceQuery(t), q, 'transit'), 'Desde el hotel') : link('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) + '&travelmode=transit', 'Cómo llegar')}
         </div>
         <div class="flex">
           ${btn('Editar', 'editor(-1,"",-1,' + k + ')', 'small flat')}
@@ -3562,12 +4646,28 @@ function budget() {
     </div>`
 }
 
-/* Tailored Editor Modal */
+/* Tailored Editor Modal (with live Google Maps location preview) */
 function renewQuote(i) {
   editor(i)
   const out = $('result')
   if (out) out.textContent = 'Introduce o pega el precio actualizado para estas fechas.'
   editing.renew = true
+}
+
+function updateEntryMapsPreview() {
+  const el = $('entryMapsPreview')
+  if (!el || !editing) return
+  const kind = editing.kind
+  if (kind !== 'hotel' && kind !== 'place') { el.innerHTML = ''; return }
+  const name = $('f_name')?.value.trim() || ''
+  const place = $('f_place')?.value.trim() || ''
+  const url = $('f_url')?.value.trim() || ''
+  const coords = extractCoords(url)
+  const cityId = kind === 'place' ? Number($('f_city')?.value ?? 0) : T[book[editing.idx].key].x.id
+  const cityEn = places[cityId]?.[5] || ''
+  if (!name && !place && !coords) { el.innerHTML = ''; return }
+  const q = coords || [name, place, cityEn, 'Japan'].filter(Boolean).join(', ')
+  el.innerHTML = link(searchMap(q), 'Comprobar ubicación en Google Maps')
 }
 
 function editor(idx, raw = '', cityId = -1, existing = -1) {
@@ -3583,7 +4683,7 @@ function editor(idx, raw = '', cityId = -1, existing = -1) {
   const r = isPlace ? (trial[existing] || {}) : (raw && raw !== b.r.url ? {} : b.r)
 
   const val = (k, label, type = 'text', extra = '') =>
-    `<label>${label}<input id="f_${k}" type="${type}" maxlength="1000" value="${esc(r[k] ?? (k === 'name' ? r.title || (!raw && x?.stay) || '' : k === 'place' ? r.address : '') ?? '')}" oninput="this.dataset.auto='no'" ${extra}></label>`
+    `<label>${label}<input id="f_${k}" type="${type}" maxlength="1000" value="${esc(r[k] ?? (k === 'name' ? r.title || (!raw && x?.stay) || '' : k === 'place' ? r.address : '') ?? '')}" oninput="this.dataset.auto='no';updateEntryMapsPreview()" ${extra}></label>`
 
   editing = { idx, kind, last: r.url || '', existing }
   const modalTitle = isPlace ? (existing < 0 ? 'Añadir sitio' : 'Editar sitio') : h ? 'Hotel · ' + b.title : a ? 'Vuelo · ' + b.title : 'Transporte · ' + b.title
@@ -3594,8 +4694,8 @@ function editor(idx, raw = '', cityId = -1, existing = -1) {
 
   const bodyHtml = `<form id="entryForm" class="stack" onsubmit="event.preventDefault();saveEntry()">
     ${!isPlace ? `<p class="subtle">${date(b.date, true)}${b.finish ? ' – ' + date(b.finish, true) : ''} · ${peopleLabel(s.people)}</p>` : ''}
-    <label>Enlace (opcional)
-      <input type="url" id="f_url" placeholder="https://…" value="${esc(raw || r.url || x?.url || '')}" oninput="clearTimeout(window.lookupTimer);requestNo++;if(this.value.startsWith('http'))window.lookupTimer=setTimeout(()=>{if($('f_url'))inspectLink()},350)" maxlength="4500">
+    <label>Enlace (opcional — Booking, Airbnb, Skyscanner o Google Maps)
+      <input type="url" id="f_url" placeholder="https://…" value="${esc(raw || r.url || x?.url || '')}" oninput="clearTimeout(window.lookupTimer);requestNo++;updateEntryMapsPreview();if(this.value.startsWith('http'))window.lookupTimer=setTimeout(()=>{if($('f_url'))inspectLink()},350)" maxlength="4500">
     </label>
     <div id="result" class="subtle"></div>
     <details class="priceDetails">
@@ -3604,18 +4704,20 @@ function editor(idx, raw = '', cityId = -1, existing = -1) {
     </details>
     ${isPlace ? `
       <div class="fields">
-        <label>Ciudad<select id="f_city">${opts(places.map(p => p[0]), r.city ?? (cityId < 0 ? T[0].x.id : cityId))}</select></label>
+        <label>Ciudad<select id="f_city" onchange="updateEntryMapsPreview()">${opts(places.map(p => p[0]), r.city ?? (cityId < 0 ? T[0].x.id : cityId))}</select></label>
         <label>Categoría<select id="f_cat">${opts(cats.map((c, i) => symbols[i] + ' ' + c), r.cat || 0)}</select></label>
       </div>
       ${val('name', 'Nombre', 'text', 'required')}
-      ${val('place', 'Dirección o zona')}
+      ${val('place', 'Dirección, zona o coordenadas')}
+      <div id="entryMapsPreview" class="secondaryLinks"></div>
     ` : ''}
     ${h ? `
       ${val('name', 'Nombre del hotel o alojamiento')}
       <div class="fields">
-        ${val('place', 'Barrio o dirección')}
+        ${val('place', 'Barrio, dirección o coordenadas')}
         <label>Tipo<select id="f_mode">${opts(stayTypes, r.mode ?? 0)}</select></label>
       </div>
+      <div id="entryMapsPreview" class="secondaryLinks"></div>
     ` : ''}
     ${a ? `
       <div class="fields">
@@ -3634,6 +4736,10 @@ function editor(idx, raw = '', cityId = -1, existing = -1) {
       ${val('place', 'Aeropuertos o terminal')}
     ` : ''}
     ${l ? `
+      ${b.guide ? `<div class="legGuide">
+        <div><b>Referencia habitual:</b> ${esc(b.guide.line)}</div>
+        <div>⏱ ${esc(b.guide.dur)} · ${esc(b.guide.fare)}</div>
+      </div>` : ''}
       <div class="fields">
         <label>Medio<select id="f_mode">${opts(modes.map((v, i) => modePics[i] + ' ' + v), b.m)}</select></label>
         ${val('name', 'Operador o línea')}
@@ -3666,13 +4772,14 @@ function editor(idx, raw = '', cityId = -1, existing = -1) {
     ` : ''}
   </form>`
 
-  const hasSaved = !isPlace && (r.url || r.name || r.amount !== '' && r.amount != null)
+  const hasSaved = !isPlace && (r.url || r.name || (r.amount !== '' && r.amount != null))
   const footHtml =
     (hasSaved ? btn('Quitar', 'clearEntry()', 'flat neg') : btn('Cancelar', 'closeM()', 'flat')) +
     `<button type="submit" form="entryForm" class="primary">Guardar</button>`
 
   show(modalTitle, bodyHtml, footHtml)
   if (!isPlace) unitToggle()
+  updateEntryMapsPreview()
   if (raw) inspectLink()
 }
 
@@ -3690,6 +4797,7 @@ function fillFacts(f, force = false) {
     }
   }
   if ($('f_scope')) unitToggle()
+  updateEntryMapsPreview()
 }
 
 async function inspectLink() {
@@ -4004,7 +5112,7 @@ function mapLinks() {
 }
 
 function openRoute() {
-  show('Ruta en Google Maps', mapLinks() + '<p class="subtle mt">Si Google Maps omite alguna parada, abre los tramos individuales.</p>', btn('Cerrar', 'closeM()', 'flat'))
+  show('Ruta en Google Maps', mapLinks() + '<p class="subtle mt">Usa los hoteles elegidos como puntos reales cuando ya están guardados.</p>', btn('Cerrar', 'closeM()', 'flat'))
 }
 
 function credits() {
@@ -4022,7 +5130,11 @@ function paper() {
     T.map(t =>
       '<article><h2>' + range(t.start, t.finish) + ' · ' + esc(t.name) + '</h2>' +
       '<p>' + (t.booking.amount == null ? 'Hotel pendiente' : money(t.price) + ' grupo') + ' · ' + esc(t.x.stay) + (t.warn ? ' · Precio de otras fechas' : t.booking.r.done ? ' · Reservado' : '') + '</p>' +
-      Array.from({ length: t.x.n }, (_, i) => '<p>' + date(day(t.start, i)) + ' · ' + esc(t.x.notes[i] || dayInfo(t.d + i).idea) + '</p>').join('') +
+      Array.from({ length: t.x.n }, (_, d) => {
+        const cards = getDayCards(t.x, d)
+        const cardLine = cards.length ? cards.map(c => (c.time ? c.time + ' ' : '') + c.title).join(' · ') : (t.x.notes[d] || dayInfo(t.d + d).idea)
+        return '<p>' + date(day(t.start, d)) + ' · ' + esc(cardLine) + '</p>'
+      }).join('') +
       '</article>'
     ).join('') +
     esc(s.returnNote) +
@@ -4040,10 +5152,12 @@ function go(n) {
   scrollTo(0, 0)
 }
 
-function enterCity(i) {
+function enterCity(i, initialSubTab = 0) {
   tab = 0
   sel = i
   opened = true
+  cityTab = initialSubTab
+  cityMapTarget = null
   draw()
   scrollTo(0, 0)
 }
@@ -4086,7 +5200,6 @@ async function boot() {
   migratePlan(group.plan)
   s = copy(group.plan)
   trial = copy(group.items)
-  // Smoothly migrate any legacy draft saved by an older version
   if (!hosted) {
     try {
       const legacy = JSON.parse(localStorage.getItem(groupKey + '.draft') || 'null')
