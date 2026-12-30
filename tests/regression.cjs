@@ -174,18 +174,20 @@ eval(
   save()
   assert(storeOK)
 
-  // 8. All screens + city sub-tabs + day focus split + server validator parity
+  // 8. All screens + 2 city sub-tabs (Planning & Hotel y mapa) + day focus split + color discipline + server parity
   for (const page of [0, 1, 2, 3, 4, 5, 6]) go(page)
   enterCity(0, 0)
-  enterCity(0, 1)
+  assert($('page').innerHTML.includes('studioLayout'))
   activeDayFilter = 0
   draw()
   assert($('page').innerHTML.includes('dayFocusSplit'))
-  enterCity(0, 2)
+  enterCity(0, 1)
+  assert($('page').innerHTML.includes('cityMapCard'))
+  assert(!html.includes('--city-accent'), 'no decorative city border accents')
   const { validGroup: serverValidGroup } = await import('../server/validate.mjs')
   assert(serverValidGroup(JSON.parse(snapshot())))
 
-  console.log('PASS pro redesign regression suite (120+ sites search, planning studio, official Skyscanner widget, Booking links, Maps, undo, server parity)')
+  console.log('PASS sober redesign regression suite (120+ sites, Planning Studio, Day+Map, Skyscanner widget, Booking links, Maps, undo, server parity)')
 })().catch(e => { console.error(e); process.exit(1) })
 `
 )
