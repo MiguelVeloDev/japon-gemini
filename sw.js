@@ -1,4 +1,4 @@
-const CACHE = 'japon-2027-pwa-v1'
+const CACHE = 'japon-2027-pwa-v2'
 const PRECACHE = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ const PRECACHE = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(PRECACHE))
+      .then(cache => Promise.allSettled(PRECACHE.map(u => cache.add(u))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   )
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return
-  if (url.pathname.startsWith('/api/')) return
+  if (url.pathname.includes('/api/')) return
 
   event.respondWith(
     fetch(req)
@@ -42,8 +42,14 @@ self.addEventListener('fetch', event => {
         }
         return res
       })
-      .catch(() =>
-        caches.match(req).then(cached => cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))
-      )
+      .catch(async () => {
+        const hit = await caches.match(req, { ignoreSearch: true })
+        if (hit) return hit
+        if (req.mode === 'navigate') {
+          const fallback = (await caches.match('./index.html')) || (await caches.match('./'))
+          if (fallback) return fallback
+        }
+        return new Response('', { status: 503, statusText: 'Offline' })
+      })
   )
 })

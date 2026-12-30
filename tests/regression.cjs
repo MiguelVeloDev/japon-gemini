@@ -13,23 +13,27 @@ const localStorage = {
 }
 const scrollTo = noop
 const window = { addEventListener: (k, fn) => { ev[k] = fn }, print: noop, scrollTo: noop, scrollY: 0 }
-const makeEl = () => ({
-  addEventListener: noop,
-  setAttribute: noop,
-  querySelector: () => null,
-  querySelectorAll: () => [],
-  style: {},
-  dataset: {},
-  value: '',
-  checked: false,
-  hidden: true,
-  open: false,
-  disabled: false,
-  textContent: 'null',
-  innerHTML: '',
-  showModal() { this.open = true },
-  close() { this.open = false }
-})
+const makeEl = () => {
+  let _val = ''
+  return {
+    addEventListener: noop,
+    setAttribute: noop,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    style: {},
+    dataset: {},
+    get value() { return _val },
+    set value(v) { _val = String(v ?? '') },
+    checked: false,
+    hidden: true,
+    open: false,
+    disabled: false,
+    textContent: 'null',
+    innerHTML: '',
+    showModal() { this.open = true },
+    close() { this.open = false }
+  }
+}
 const document = {
   activeElement: null,
   querySelectorAll: () => [],
@@ -394,6 +398,92 @@ eval(
   enterCity(2, 1)
   assert($('page').innerHTML.includes('cityMapCard'))
   assert(!html.includes('--city-accent'), 'no decorative city border accents')
+  assert(!html.includes('Meiji Jingū y Shibuya|Kamakura y costa'), 'dead pre-filled planning filler strings must not exist in index.html')
+  assert(html.includes('color-scheme: light !important'), 'print stylesheet must force light color-scheme to prevent dark page margins')
+
+  // 16. Deep edge cases: CID/search bulk dedup, Kanji auto-classify, %2C coords, nearest ward, Booking/Airbnb fallbacks,
+  //     nightly->total hotel price conversion, no false warn on unpriced hotel, apostrophe onclick safety, site->card sync,
+  //     duplicate traveler dedup, extra expenses in budget total, chronological custom legs & Miyajima Ferry + estimated dur
+  const cidCsv = 'Título,Nota,URL,Etiquetas\\n' +
+    '"Senso-ji CID","Templo","https://maps.google.com/?cid=1111111111111","Templo"\\n' +
+    '"Shibuya Sky CID","Mirador","https://maps.google.com/?cid=2222222222222","Mirador"\\n' +
+    '"Ichiran Search","Ramen","https://www.google.com/maps/search/?api=1&query=Ichiran+Shibuya","Comida"\\n' +
+    '"Uobei Search","Sushi","https://www.google.com/maps/search/?api=1&query=Uobei+Sushi","Comida"'
+  const parsedCid = parseBulkSitesInput(cidCsv, 0)
+  assert.equal(parsedCid.filter(x => !x.isDup).length, 4, 'Takeout CID & maps/search URLs with distinct query params must not collide')
+
+  const kanjiCsv = 'Title,Note,URL,Tags\\n"浅草寺","","https://maps.google.com/?cid=9991",""\\n"清水寺","","https://maps.google.com/?cid=9992",""\\n"道頓堀","","https://maps.google.com/?cid=9993",""'
+  const parsedKanji = parseBulkSitesInput(kanjiCsv, 0)
+  assert.equal(parsedKanji[1].city, 4, 'Kanji Kiyomizu-dera must classify to Kioto (4)')
+  assert.equal(parsedKanji[2].city, 7, 'Kanji Dotonbori must classify to Osaka (7)')
+
+  assert.equal(extractCoords('https://www.google.com/maps/search/?api=1&query=35.6584%2C139.7022'), '35.6584,139.7022', 'must decode %2C coordinates')
+  const nearWard = facts('https://www.google.com/maps/place/Uobei+Sushi/@35.6580,139.7016,17z', '', '', 'place', 0)
+  assert(nearWard.place && nearWard.place.includes('Shibuya'), 'must infer Shibuya neighborhood from nearby coordinates')
+
+  const bookFallback = facts('https://www.booking.com/hotel/jp/hotel-intergate.es.html', '', '', 'hotel', 4)
+  assert(bookFallback.place && bookFallback.place.includes('Kioto'), 'Booking URL without ward slug must fallback to city location')
+
+  const airbnbCustom = facts('https://www.airbnb.es/h/kyoto-machiya-gion', '', '', 'hotel', 4)
+  assert(airbnbCustom.name && airbnbCustom.name.toLowerCase().includes('kyoto'), 'Airbnb /h/ custom slug must autocomplete hotel name')
+
+  // Hotel editor nightly_price must convert to total group price
+  editor(T[1].booking.idx)
+  $('f_amount').value = ''
+  $('f_perPerson').value = ''
+  const nightlyF = facts('https://www.booking.com/hotel/jp/test-hotel.html?nightly_price=100&currency=EUR', '', '', 'hotel', T[1].x.id)
+  fillFacts(nightlyF)
+  assert.equal(Number($('f_amount').value), 100 * T[1].x.n * Math.ceil(s.people / 2), 'nightly_price in hotel editor must scale to total group price')
+  closeM()
+
+  // Inline hotel paste with different dates & no price must NOT trigger false date warning
+  await importHotel(T[1].booking.idx, 'https://www.booking.com/hotel/jp/fuji-view.es.html?checkin=2026-08-01&checkout=2026-08-02&group_adults=2')
+  calc()
+  assert.equal(T[1].booking.warn, false, 'unpriced hotel must not show "Precio de otras fechas" warning')
+
+  // Apostrophe in site title must not double-escape in onclick handlers & editing site syncs reservation to linked card
+  edit(() => {
+    trial.unshift({ id: 'apos-reg', time: Date.now(), author: 'Miguel', votes: [], msg: '', title: "K's House & Ramen", url: '', address: 'Asakusa', city: T[0].x.id, cat: 0 })
+  })
+  assert(!renderPoolItems(T[0]).includes('K&amp;#39;s'), 'onclick handler must not double-escape apostrophes')
+  assignSiteToDay(0, 'apos-reg', 0)
+  const aposIdx = trial.findIndex(v => v.id === 'apos-reg')
+  editor(-1, '', T[0].x.id, aposIdx)
+  $('f_name').value = "K's House & Ramen"
+  $('f_place').value = 'Asakusa'
+  $('f_city').value = String(T[0].x.id)
+  $('f_cat').value = '0'
+  $('f_url').value = ''
+  $('f_needsBook').checked = true
+  $('f_bookOpen').value = '2027-04-05'
+  saveEntry()
+  assert.equal(getDayCards(s.stops[0], 0).find(c => c.siteId === 'apos-reg')?.needsBooking, true, 'editing site reservation must sync to linked planning card')
+
+  // Duplicate traveler names must disambiguate so Splitwise stays strictly zero-sum
+  const totalBeforeExp = total
+  edit(() => {
+    s.travelers = ['Miguel', 'Ana', 'Ana', 'Lucía', 'David', 'Sofía']
+    s.expenses.push({ id: 'exp-reg-2', title: 'Pocket WiFi', amount: 120, currency: 'EUR', paidBy: 'Miguel', splitAmong: ['Miguel', 'Ana', 'Ana (2)', 'Lucía', 'David', 'Sofía'], date: T[0].start, cat: 'Extra', note: '' })
+  })
+  const swDedup = computeSplitwise()
+  assert.equal(new Set(swDedup.members).size, swDedup.members.length, 'Splitwise members must be deduplicated')
+  assert.equal(swDedup.ledger.reduce((a, l) => a + l.netCents, 0), 0, 'Splitwise must stay strictly zero-sum even with duplicate input names')
+  assert(total > totalBeforeExp, 'extra shared expenses must be reflected in overall budget total')
+
+  // Custom leg on Day 1 sorts chronologically before final airport transfer, and Hiroshima->Miyajima defaults to Ferry with estDur
+  edit(() => {
+    s.customLegs.push({ id: 'cl-early', from: 'Tokio', to: 'Shibuya', date: T[0].start, r: { name: 'GO Taxi', place: '', url: '', note: '', number: '', back: '', time: '', until: '', dur: '', paidBy: '', mode: 8, scope: 1, units: 1, currency: 'EUR', amount: 30, done: false, stamp: '' } })
+  })
+  const sortedLegs = byKind('leg')
+  assert(sortedLegs.findIndex(l => l.customLegId === 'cl-early') < sortedLegs.length - 1, 'custom legs must appear in chronological order')
+  const miyaLeg = sortedLegs.find(l => l.title.includes('Hiroshima') && l.title.includes('Miyajima'))
+  assert(miyaLeg && miyaLeg.m === 3 && Boolean(miyaLeg.estDur), 'Hiroshima->Miyajima must default to Ferry (3) with auto estimated duration')
+
+  // swapCityDays clears stale cityMapTarget
+  cityMapTarget = { kind: 'place', label: 'Stale', query: 'Tokyo' }
+  if (s.stops[0].n < 2) inc(0, 1)
+  swapCityDays(0, 0, 1)
+  assert.equal(cityMapTarget, null, 'swapCityDays must reset stale cityMapTarget')
 
   console.log('PASS full regression suite (Collapsible Itinerary + Today Auto-Expand, Arrows, Taxi & Modifiable Transport, Category Sitios, Smart Autocomplete, Optimizer, 1-Click Swap, Bulk Maps Importer, Bookings Tracker, Budget + Splitwise, Executive Print, PWA, Skyscanner, Server Parity)')
 })().catch(e => { console.error(e); process.exit(1) })
