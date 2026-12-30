@@ -92,14 +92,15 @@ eval(
   assert.equal(JSON.stringify(T[0].booking.r.quote), savedQuote)
   assert(bookingDates(T[0].booking).includes('checkout=' + T[0].finish))
 
-  // 4. Pro Planning Studio & Compact Sitios (handles 100+ sites cleanly)
+  // 4. Top-tier Planning Studio, Compact Sitios (120+ sites) & Multi-Stop Daily Google Maps Routes
   edit(() => {
     for (let i = 0; i < 120; i++) {
-      trial.push({ id: 'bulk-' + i, time: Date.now() - i, author: 'Miguel', votes: i % 5 === 0 ? ['Miguel'] : [], msg: '', title: 'Sitio Tokio ' + i, url: '', address: 'Shibuya', city: 0, cat: i % 12 })
+      trial.push({ id: 'bulk-' + i, time: Date.now() - i, author: 'Miguel', votes: i % 5 === 0 ? ['Miguel'] : [], msg: '', title: 'Sitio Tokio ' + i, url: '', address: i % 2 === 0 ? 'Shibuya' : 'Asakusa', city: 0, cat: i % 12 })
     }
     trial.unshift({ id: 'site-1', time: Date.now(), author: 'Miguel', votes: ['Miguel'], msg: '', title: 'Santuario Meiji', url: 'https://www.google.com/maps/place/Meiji+Jingu/@35.6763976,139.6993259,17z', address: 'Shibuya', city: 0, cat: 7 })
+    trial.unshift({ id: 'site-2', time: Date.now(), author: 'Miguel', votes: [], msg: '', title: 'Senso-ji', url: '', address: 'Asakusa', city: 0, cat: 7 })
   })
-  assert.equal(extractCoords(trial[0].url), '35.6763976,139.6993259')
+  assert.equal(extractCoords(trial[1].url), '35.6763976,139.6993259')
   siteQuery = 'Meiji'
   assert.equal(filteredSites().length, 1, 'live search must filter 120+ sites accurately')
   siteQuery = ''
@@ -107,12 +108,48 @@ eval(
   assert(renderPoolItems(T[0]).includes('Santuario Meiji'), 'planning sidebar search must find site')
   poolQuery = ''
 
+  const zones = detectCityZones(0)
+  assert(zones.length >= 2 && zones.some(([z]) => z === 'Shibuya') && zones.some(([z]) => z === 'Asakusa'), 'must detect top city zones automatically')
+
   assignSiteToDay(0, 'site-1', 0)
-  assert.equal(getDayCards(s.stops[0], 0).length, 1)
+  assignSiteToDay(0, 'site-2', 0)
+  assert.equal(getDayCards(s.stops[0], 0).length, 2)
   const cardId = getDayCards(s.stops[0], 0)[0].id
-  const dayRoute = dayRouteMapsUrl(T[0], 0)
-  assert(dayRoute.includes('google.com/maps/dir/'))
-  assert(dayRoute.includes('Hotel%20prueba'))
+  const card2Id = getDayCards(s.stops[0], 0)[1].id
+
+  // Multi-stop Google Maps daily routes: transit (3 points) + walking waypoints + toHotel
+  const transitRoute = dayRouteMapsUrl(T[0], 0)
+  assert(transitRoute.includes('google.com/maps/dir/'))
+  assert(transitRoute.includes('Hotel%20prueba'))
+  assert(transitRoute.includes('35.6763976%2C139.6993259'))
+  assert(transitRoute.includes('Senso-ji'))
+
+  setDayOpt(0, 0, { mode: 'walking', toHotel: true })
+  const walkRoute = dayRouteMapsUrl(T[0], 0)
+  assert(walkRoute.includes('travelmode=walking'), 'walking route must use official travelmode=walking')
+  assert(walkRoute.includes('waypoints='), '3+ walking points must include waypoints')
+
+  // Quick-add inside day + quick-add in sidebar + sort by time + toggle done + intra-day reorder + suggestion
+  $('dayQuick_0').value = 'Torre de Tokio'
+  quickAddDayCard(0, 0)
+  assert.equal(getDayCards(s.stops[0], 0).length, 3)
+
+  edit(() => {
+    s.stops[0].plan['0'][0].time = '15:00'
+    s.stops[0].plan['0'][1].time = '09:00'
+    s.stops[0].plan['0'][1].slot = 'morning'
+    s.stops[0].plan['0'][1].dur = '2 h'
+  })
+  sortDayByTime(0, 0)
+  assert.equal(getDayCards(s.stops[0], 0)[0].id, card2Id, 'sortDayByTime must put 09:00 before 15:00')
+  toggleCardDone(0, 0, card2Id)
+  assert.equal(getDayCards(s.stops[0], 0)[0].done, true)
+  movePlanCard(0, 0, card2Id, 0, 0, 3)
+  assert.equal(getDayCards(s.stops[0], 0)[2].id, card2Id, 'intra-day insertAt drag reorder must work')
+
+  useDaySuggestion(0, 2, 'Excursión a Nikko')
+  assert.equal(getDayCards(s.stops[0], 2).length, 1)
+
   movePlanCard(0, 0, cardId, 1)
   assert.equal(getDayCards(s.stops[0], 1).length, 1)
   deletePlanCard(0, 1, cardId)
@@ -120,12 +157,18 @@ eval(
   back()
   assert.equal(getDayCards(s.stops[0], 1).length, 1, 'undo must restore deleted planning card')
 
-  // 5. Official Skyscanner Widget & Flight Options
+  // 5. Auto-filled Dark Skyscanner Widget & Flight Options
   const flightsHtml = collection('air')
   assert(flightsHtml.includes('data-skyscanner-widget="FlightSearchWidget"'), 'official Skyscanner widget must be embedded')
+  assert(flightsHtml.includes('data-origin-name="Madrid"'), 'widget must prefill Madrid by name')
+  assert(flightsHtml.includes('data-destination-name="Tokio"'), 'widget must prefill destination city by name')
+  assert(!flightsHtml.includes('data-origin-iata-code='), 'must NOT pass broken IATA override')
+  assert(!flightsHtml.includes('data-destination-iata-code='), 'must NOT pass broken TYO IATA override')
+  assert(flightsHtml.includes('data-colour="#12141a"'), 'widget must use dark surface color')
+  assert(flightsHtml.includes('data-powered-by-logo-colour="light"'), 'widget must use valid light logo color')
+  assert(!flightsHtml.includes('data-text-colour='), 'must not pass unsupported textColour param')
   assert(flightsHtml.includes('data-flight-outbound-date="' + s.start + '"'), 'widget must sync outbound date')
   assert(flightsHtml.includes('data-flight-inbound-date="' + end + '"'), 'widget must sync inbound date')
-  assert(flightsHtml.includes('data-destination-iata-code="' + arr + '"'), 'widget must sync destination airport')
 
   $('fo_airline').value = 'ANA'
   $('fo_number').value = 'NH204'
@@ -140,7 +183,13 @@ eval(
   assert.equal(byKind('air')[0].amount, 920 * s.people)
   assert(collection('air').includes('✓ Elegido'))
 
-  // 6. Reorder, repeated stops, leg association & removeStop Undo
+  // 6. Editorial Colored Calendar (exact month span, zero phantom month)
+  const calHtml = calendar()
+  assert(calHtml.includes('calLegend'), 'calendar must show curated city color legend')
+  assert(calHtml.includes('--dc:#'), 'calendar trip days must have curated editorial pigment vars')
+  assert(!calHtml.includes('julio de 2027'), 'May-June trip must not render phantom July month')
+
+  // 7. Reorder, repeated stops, leg association & removeStop Undo
   const token = s.stops[0].token
   move(0, 2)
   assert.equal(s.stops[2].token, token)
@@ -155,7 +204,7 @@ eval(
   assert.equal(s.stops.length, countBefore)
   assert.equal(getDayCards(s.stops[2], 1).length, 1)
 
-  // 7. Import confirmation & storage error handling
+  // 8. Import confirmation & storage error handling
   const json = snapshot()
   assert(validGroup(JSON.parse(json)))
   const mod = JSON.parse(json)
@@ -174,20 +223,22 @@ eval(
   save()
   assert(storeOK)
 
-  // 8. All screens + 2 city sub-tabs (Planning & Hotel y mapa) + day focus split + color discipline + server parity
+  // 9. All screens + 2 city sub-tabs (Planning & Hotel y mapa) + focused Day Route panel + color discipline + server parity
   for (const page of [0, 1, 2, 3, 4, 5, 6]) go(page)
-  enterCity(0, 0)
+  enterCity(2, 0)
   assert($('page').innerHTML.includes('studioLayout'))
   activeDayFilter = 0
   draw()
   assert($('page').innerHTML.includes('dayFocusSplit'))
-  enterCity(0, 1)
+  assert($('page').innerHTML.includes('Abrir ruta en Google Maps'))
+  assert($('page').innerHTML.includes('routeStopStrip'))
+  enterCity(2, 1)
   assert($('page').innerHTML.includes('cityMapCard'))
   assert(!html.includes('--city-accent'), 'no decorative city border accents')
   const { validGroup: serverValidGroup } = await import('../server/validate.mjs')
   assert(serverValidGroup(JSON.parse(snapshot())))
 
-  console.log('PASS sober redesign regression suite (120+ sites, Planning Studio, Day+Map, Skyscanner widget, Booking links, Maps, undo, server parity)')
+  console.log('PASS full regression suite (Editorial Calendar, Auto-filled Dark Skyscanner, Pro Planning Studio + Multi-Stop Daily Routes, 120+ sites, Booking links, Undo, Server parity)')
 })().catch(e => { console.error(e); process.exit(1) })
 `
 )
